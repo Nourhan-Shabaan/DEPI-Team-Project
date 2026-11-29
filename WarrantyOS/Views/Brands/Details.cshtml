@@ -1,0 +1,83 @@
+﻿@model BrandDetailsViewModel
+@{
+    ViewData["Title"] = Model.BrandName;
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>@Model.BrandName</h1>
+        <p>Brand details and its product models</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-wos">
+            <i class="bi bi-pencil me-1"></i> Edit
+        </a>
+        <a asp-action="Index" class="btn btn-wos-outline">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Brand info -->
+    <div class="col-lg-4">
+        <div class="wos-card">
+            <div class="detail-item">
+                <div class="k">Brand Name</div>
+                <div class="v">@Model.BrandName</div>
+            </div>
+            <div class="detail-item">
+                <div class="k">Description</div>
+                <div class="v">@(string.IsNullOrWhiteSpace(Model.Description) ? "-" : Model.Description)</div>
+            </div>
+            <div class="detail-item">
+                <div class="k">Created On</div>
+                <div class="v">@(Model.CreatedOn?.ToString("dd MMM yyyy, hh:mm tt") ?? "-")</div>
+            </div>
+            <div class="detail-item">
+                <div class="k">Last Modified</div>
+                <div class="v">@(Model.ModifiedOn?.ToString("dd MMM yyyy, hh:mm tt") ?? "-")</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Models -->
+    <div class="col-lg-8">
+        <div class="wos-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="m-0">Product Models</h5>
+                <span class="badge-wos">@Model.ProductModels.Count</span>
+            </div>
+
+            @if (!Model.ProductModels.Any())
+            {
+                <div class="wos-empty">
+                    <i class="bi bi-box-seam"></i>
+                    <p class="mt-2 mb-0">No models for this brand yet.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="wos-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var m in Model.ProductModels)
+                            {
+                                <tr>
+                                    <td class="brand-name">@m.ModelName</td>
+                                    <td class="brand-desc">@m.Category</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BusinessLogic/BusinessLogic.csproj" Id="79ec0317-1caa-4e18-aa81-61c76264a062" />
+  <Project Path="DataAccess/DataAccess.csproj" Id="67e2eacc-d84b-4399-a8e6-a8c19d9b3371" />
+  <Project Path="WarrantyOS/WarrantyOS.csproj" />
+</Solution>
