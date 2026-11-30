@@ -1,7 +1,7 @@
 ﻿// Live search
-document.getElementById('brandSearch')?.addEventListener('input', function () {
+document.getElementById('tableSearch')?.addEventListener('input', function () {
     const q = this.value.toLowerCase();
-    document.querySelectorAll('#brandsTable tbody tr').forEach(tr => {
+    document.querySelectorAll('#dataTable tbody tr').forEach(tr => {
         tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
     });
 });

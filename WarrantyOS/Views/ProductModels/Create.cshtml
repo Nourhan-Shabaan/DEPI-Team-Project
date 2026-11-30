@@ -1,0 +1,29 @@
+﻿@model ProductModelFormViewModel
+@{
+    ViewData["Title"] = "Add Product Model";
+}
+
+<div class="wos-form-wrap">
+    <div class="wos-form-card">
+        <div class="icon-circle"><i class="bi bi-box-seam"></i></div>
+        <h2>Add Product Model</h2>
+        <p class="sub">Create a new model under a brand</p>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <partial name="_ProductModelForm" model="Model" />
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-wos flex-fill">
+                    <i class="bi bi-check-lg me-1"></i> Save
+                </button>
+                <a asp-action="Index" class="btn btn-wos-outline flex-fill text-center">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

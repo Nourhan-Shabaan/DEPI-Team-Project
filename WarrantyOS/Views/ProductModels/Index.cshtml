@@ -1,0 +1,93 @@
+﻿@model IEnumerable<ProductModelViewModel>
+@{
+    ViewData["Title"] = "Product Models";
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>Product Models</h1>
+        <p>Manage the models offered by each brand</p>
+    </div>
+    <a asp-action="Create" class="btn btn-wos"><i class="bi bi-plus-lg me-1"></i> Add Model</a>
+</div>
+
+<div class="wos-card">
+    @if (!Model.Any())
+    {
+        <div class="wos-empty">
+            <i class="bi bi-box-seam"></i>
+            <h5 class="mt-3 text-white">No product models yet</h5>
+            <p>Start by adding your first model.</p>
+            <a asp-action="Create" class="btn btn-wos mt-2">Add Model</a>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div class="wos-search">
+                <i class="bi bi-search"></i>
+                <input id="tableSearch" class="wos-input" placeholder="Search models..." />
+            </div>
+            <span class="text-secondary small">@Model.Count() model(s)</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="wos-table" id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Brand</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td class="brand-name">@m.ModelName</td>
+                            <td><span class="badge-wos">@m.BrandName</span></td>
+                            <td>@m.Category</td>
+                            <td class="brand-desc">@(string.IsNullOrWhiteSpace(m.Description) ? "-" : m.Description)</td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@m.Id" class="btn-icon" title="Details"><i class="bi bi-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@m.Id" class="btn-icon" title="Edit"><i class="bi bi-pencil"></i></a>
+                                <button type="button" class="btn-icon danger btn-delete" title="Delete"
+                                        data-id="@m.Id" data-name="@m.ModelName">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Delete confirmation modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content wos-modal">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Delete model</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete <strong id="deleteName"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-wos-outline" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" asp-action="Delete" class="d-inline">
+                    <input type="hidden" name="id" id="deleteId" />
+                    <button type="submit" class="btn btn-wos">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/table-page.js" asp-append-version="true"></script>
+}
