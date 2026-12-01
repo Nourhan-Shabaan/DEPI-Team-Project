@@ -65,6 +65,50 @@ namespace DataAccess.Migrations
                     b.ToTable("Brands");
                 });
 
+            modelBuilder.Entity("DataAccess.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ModifiedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductModelID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SerialNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductModelID");
+
+                    b.ToTable("Products");
+                });
+
             modelBuilder.Entity("DataAccess.Models.ProductModel", b =>
                 {
                     b.Property<int>("Id")
@@ -114,6 +158,67 @@ namespace DataAccess.Migrations
                     b.ToTable("ProductModels");
                 });
 
+            modelBuilder.Entity("DataAccess.Models.Warranty", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CreatedOn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ModifiedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Terms")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("WarrantyType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductID");
+
+                    b.ToTable("Warranties");
+                });
+
+            modelBuilder.Entity("DataAccess.Models.Product", b =>
+                {
+                    b.HasOne("DataAccess.Models.ProductModel", "ProductModel")
+                        .WithMany("Products")
+                        .HasForeignKey("ProductModelID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ProductModel");
+                });
+
             modelBuilder.Entity("DataAccess.Models.ProductModel", b =>
                 {
                     b.HasOne("DataAccess.Models.Brand", "Brand")
@@ -125,9 +230,30 @@ namespace DataAccess.Migrations
                     b.Navigation("Brand");
                 });
 
+            modelBuilder.Entity("DataAccess.Models.Warranty", b =>
+                {
+                    b.HasOne("DataAccess.Models.Product", "Product")
+                        .WithMany("Warranties")
+                        .HasForeignKey("ProductID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("DataAccess.Models.Brand", b =>
                 {
                     b.Navigation("ProductModels");
+                });
+
+            modelBuilder.Entity("DataAccess.Models.Product", b =>
+                {
+                    b.Navigation("Warranties");
+                });
+
+            modelBuilder.Entity("DataAccess.Models.ProductModel", b =>
+                {
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,4 +1,5 @@
-﻿namespace DataAccess.Configurations
+﻿
+namespace DataAccess.Configurations
 {
     public class ProductModelConfiguration : BaseEntityConfiguration<ProductModel>
     {
@@ -28,9 +29,16 @@
             builder.HasOne(m => m.Brand)
                    .WithMany(b => b.ProductModels)
                    .HasForeignKey(m => m.BrandID)
-                   .OnDelete(DeleteBehavior.Restrict); 
+                   .OnDelete(DeleteBehavior.Restrict);
             #endregion
 
+            #region ProductModal->Product
+            builder.HasMany(m => m.Products)
+                   .WithOne(p => p.ProductModel)
+                   .HasForeignKey(p => p.ProductModelID)
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            #endregion
         }
     }
 }

@@ -1,0 +1,25 @@
+﻿@model WarrantyFormViewModel
+@{
+    ViewData["Title"] = "Add Warranty";
+}
+
+<div class="wos-form-wrap">
+    <div class="wos-form-card">
+        <div class="icon-circle"><i class="bi bi-shield-check"></i></div>
+        <h2>Add Warranty</h2>
+        <p class="sub">Attach a warranty to a product</p>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <partial name="_WarrantyForm" model="Model" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-wos flex-fill"><i class="bi bi-check-lg me-1"></i> Save</button>
+                <a asp-action="Index" class="btn btn-wos-outline flex-fill text-center">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

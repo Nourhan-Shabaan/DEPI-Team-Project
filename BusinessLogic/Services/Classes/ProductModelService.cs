@@ -95,13 +95,14 @@ namespace BusinessLogic.Services.Classes
             if (model is null)
                 return ServiceResult.Fail("Product model not found.");
 
-            // TODO: بعد ما الشخص 2 يخلص Product: امنع الحذف لو فيه منتجات مرتبطة بالموديل
+            if (await unitOfWork.ProductModels.HasProductsAsync(id))
+                return ServiceResult.Fail("Cannot delete this model because it has products.");
 
             unitOfWork.ProductModels.Delete(model);
             await unitOfWork.SaveChangesAsync();
 
             return ServiceResult.Success("Product model deleted successfully.");
-        } 
+        }
         #endregion
     }
 }

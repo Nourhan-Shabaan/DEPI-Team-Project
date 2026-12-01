@@ -17,6 +17,7 @@ namespace WarrantyOS
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<IBrandService, BrandService>();
             builder.Services.AddScoped<IProductModelService, ProductModelService>();
+            builder.Services.AddScoped<IWarrantyService, WarrantyService>();
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));

@@ -11,8 +11,13 @@ namespace DataAccess.Models
 
         #region Brand -> ProductModel [Relation]
         public int BrandID { get; set; }
-        public Brand Brand { get; set; } = null!; 
+        public Brand Brand { get; set; } = null!;
         #endregion
+
+        #region ProductModal->Product
+        public ICollection<Product> Products { get; set; } = new List<Product>(); 
+        #endregion
+
 
     }
 }

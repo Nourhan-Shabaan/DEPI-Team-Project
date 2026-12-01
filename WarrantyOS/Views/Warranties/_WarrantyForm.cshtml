@@ -1,0 +1,36 @@
+﻿@model WarrantyFormViewModel
+
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="ProductID" class="wos-label"></label>
+    <select asp-for="ProductID" asp-items="Model.Products" class="wos-input">
+        <option value="0">-- Select product --</option>
+    </select>
+    <span asp-validation-for="ProductID" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="WarrantyType" class="wos-label"></label>
+    <select asp-for="WarrantyType" asp-items="Html.GetEnumSelectList<DataAccess.Enums.WarrantyType>()" class="wos-input"></select>
+    <span asp-validation-for="WarrantyType" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="StartDate" class="wos-label"></label>
+        <input asp-for="StartDate" type="date" class="wos-input" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="EndDate" class="wos-label"></label>
+        <input asp-for="EndDate" type="date" class="wos-input" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="mb-4">
+    <label asp-for="Terms" class="wos-label"></label>
+    <textarea asp-for="Terms" class="wos-input" placeholder="Warranty terms (optional)"></textarea>
+    <span asp-validation-for="Terms" class="text-danger"></span>
+</div>
