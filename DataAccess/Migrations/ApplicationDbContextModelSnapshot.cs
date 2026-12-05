@@ -65,6 +65,56 @@ namespace DataAccess.Migrations
                     b.ToTable("Brands");
                 });
 
+            modelBuilder.Entity("DataAccess.Models.Document", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CreatedOn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ModifiedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StoredFileName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Documents");
+                });
+
             modelBuilder.Entity("DataAccess.Models.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -77,10 +127,12 @@ namespace DataAccess.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("CreatedOn")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<string>("ImagePath")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("CurrentOwnerId")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -91,20 +143,29 @@ namespace DataAccess.Migrations
                     b.Property<DateTime?>("ModifiedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("ProductModelID")
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("ProductModelId")
                         .HasColumnType("int");
 
-                    b.Property<string>("ProductName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateTime>("PurchaseDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("SerialNumber")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProductModelID");
+                    b.HasIndex("ProductModelId");
+
+                    b.HasIndex("CurrentOwnerId", "SerialNumber")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
 
                     b.ToTable("Products");
                 });
@@ -158,7 +219,7 @@ namespace DataAccess.Migrations
                     b.ToTable("ProductModels");
                 });
 
-            modelBuilder.Entity("DataAccess.Models.Warranty", b =>
+            modelBuilder.Entity("DataAccess.Models.ProductPassport", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -174,9 +235,6 @@ namespace DataAccess.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GETDATE()");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -186,33 +244,41 @@ namespace DataAccess.Migrations
                     b.Property<DateTime?>("ModifiedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("ProductID")
+                    b.Property<int>("ProductId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Terms")
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<string>("WarrantyType")
+                    b.Property<string>("PublicToken")
                         .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProductID");
+                    b.HasIndex("ProductId")
+                        .IsUnique();
 
-                    b.ToTable("Warranties");
+                    b.HasIndex("PublicToken")
+                        .IsUnique();
+
+                    b.ToTable("ProductPassports");
+                });
+
+            modelBuilder.Entity("DataAccess.Models.Document", b =>
+                {
+                    b.HasOne("DataAccess.Models.Product", "Product")
+                        .WithMany("Documents")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("DataAccess.Models.Product", b =>
                 {
                     b.HasOne("DataAccess.Models.ProductModel", "ProductModel")
-                        .WithMany("Products")
-                        .HasForeignKey("ProductModelID")
+                        .WithMany()
+                        .HasForeignKey("ProductModelId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -230,11 +296,11 @@ namespace DataAccess.Migrations
                     b.Navigation("Brand");
                 });
 
-            modelBuilder.Entity("DataAccess.Models.Warranty", b =>
+            modelBuilder.Entity("DataAccess.Models.ProductPassport", b =>
                 {
                     b.HasOne("DataAccess.Models.Product", "Product")
-                        .WithMany("Warranties")
-                        .HasForeignKey("ProductID")
+                        .WithOne("Passport")
+                        .HasForeignKey("DataAccess.Models.ProductPassport", "ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -248,12 +314,9 @@ namespace DataAccess.Migrations
 
             modelBuilder.Entity("DataAccess.Models.Product", b =>
                 {
-                    b.Navigation("Warranties");
-                });
+                    b.Navigation("Documents");
 
-            modelBuilder.Entity("DataAccess.Models.ProductModel", b =>
-                {
-                    b.Navigation("Products");
+                    b.Navigation("Passport");
                 });
 #pragma warning restore 612, 618
         }

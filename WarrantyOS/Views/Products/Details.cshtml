@@ -1,0 +1,107 @@
+﻿@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>@Model.Name</h1>
+        <p>@Model.BrandName - @Model.ModelName</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Passport" asp-route-id="@Model.Id" class="btn btn-wos-outline"><i class="bi bi-patch-check me-1"></i> View Passport</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-wos"><i class="bi bi-pencil me-1"></i> Edit</a>
+        <a asp-action="Index" class="btn btn-wos-outline">Back</a>
+    </div>
+</div>
+
+<div class="wos-card mb-4">
+    <table class="wos-table">
+        <tbody>
+            <tr><th>Brand</th><td>@Model.BrandName</td></tr>
+            <tr><th>Model</th><td>@Model.ModelName</td></tr>
+            <tr><th>Category</th><td>@Model.Category</td></tr>
+            <tr><th>Serial Number</th><td>@Model.SerialNumber</td></tr>
+            <tr><th>Purchase Date</th><td>@Model.PurchaseDate.ToString("yyyy-MM-dd")</td></tr>
+            <tr><th>Documents</th><td><span class="badge-wos">@Model.Documents.Count</span></td></tr>
+            <tr><th>Created</th><td>@Model.CreatedOn?.ToString("yyyy-MM-dd HH:mm")</td></tr>
+            <tr><th>Last Modified</th><td>@(Model.ModifiedOn?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="wos-page-header">
+    <div>
+        <h1 style="font-size:1.4rem">Documents</h1>
+        <p>Invoice and warranty certificate (PDF, JPG or PNG, max 5 MB)</p>
+    </div>
+</div>
+
+<div class="wos-card mb-4">
+    <form asp-controller="Documents" asp-action="Upload" method="post" enctype="multipart/form-data"
+          class="d-flex flex-wrap gap-2 align-items-end">
+        <input type="hidden" name="productId" value="@Model.Id" />
+
+        <div>
+            <label class="wos-label">Type</label>
+            <select name="documentType" class="wos-input">
+                <option value="Invoice">Invoice</option>
+                <option value="WarrantyCertificate">Warranty Certificate</option>
+            </select>
+        </div>
+
+        <div class="flex-grow-1">
+            <label class="wos-label">File</label>
+            <input type="file" name="file" class="wos-input" accept=".pdf,.jpg,.jpeg,.png" required />
+        </div>
+
+        <button type="submit" class="btn btn-wos"><i class="bi bi-upload me-1"></i> Upload</button>
+    </form>
+</div>
+
+<div class="wos-card">
+    @if (!Model.Documents.Any())
+    {
+        <div class="wos-empty">
+            <i class="bi bi-file-earmark"></i>
+            <h5 class="mt-3 text-white">No documents yet</h5>
+            <p>Upload the invoice or warranty certificate above.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="wos-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>File</th>
+                        <th>Uploaded</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.Documents)
+                    {
+                        <tr>
+                            <td><span class="badge-wos">@d.DocumentType</span></td>
+                            <td>@d.FileName</td>
+                            <td>@d.UploadedOn?.ToString("yyyy-MM-dd")</td>
+                            <td class="text-end">
+                                <a asp-controller="Documents" asp-action="Download" asp-route-id="@d.Id"
+                                   class="btn-icon" title="Download"><i class="bi bi-download"></i></a>
+
+                                <form asp-controller="Documents" asp-action="Delete" method="post" class="d-inline"
+                                      onsubmit="return confirm('Delete this document?');">
+                                    <input type="hidden" name="id" value="@d.Id" />
+                                    <input type="hidden" name="productId" value="@Model.Id" />
+                                    <button type="submit" class="btn-icon danger" title="Delete"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

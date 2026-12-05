@@ -1,0 +1,32 @@
+﻿@model PublicProductViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1><i class="bi bi-patch-check me-2"></i>@Model.Name</h1>
+        <p>Digital Product Passport (public view)</p>
+    </div>
+</div>
+
+<div class="wos-card mb-3">
+    <table class="wos-table">
+        <tbody>
+            <tr><th>Brand</th><td>@Model.BrandName</td></tr>
+            <tr><th>Model</th><td>@Model.ModelName</td></tr>
+            <tr><th>Category</th><td>@Model.Category</td></tr>
+            <tr><th>Serial Number</th><td>@Model.MaskedSerial</td></tr>
+            <tr><th>Registered On</th><td>@Model.RegisteredOn?.ToString("dd/MM/yyyy")</td></tr>
+            <tr>
+                <th>Verification</th>
+                <td><span class="badge-wos">User-entered data</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p class="text-secondary small">
+    This information was entered by the product owner and has not been verified by the manufacturer.
+    Personal details and documents are not shown on this page.
+</p>
