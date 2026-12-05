@@ -17,8 +17,5 @@
 
         public async Task<bool> HasModelsForBrandAsync(int brandId)
             => await _dbSet.AnyAsync(m => m.BrandID == brandId && !m.IsDeleted);
-
-        public async Task<bool> HasProductsAsync(int modelId)
-            => await _context.Set<Product>().AnyAsync(p => p.ProductModelID == modelId && !p.IsDeleted);
     }
 }

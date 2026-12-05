@@ -1,14 +1,22 @@
-﻿namespace DataAccess.Models
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using DataAccess.Models.Shared;
+
+namespace DataAccess.Models
 {
     public class Product : BaseEntity
     {
-
-        public string ProductName { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
         public string SerialNumber { get; set; } = string.Empty;
-        public string? ImagePath { get; set; }
-        public int ProductModelID { get; set; }
-        public ProductModel ProductModel { get; set; } = null!;
-        public ICollection<Warranty> Warranties { get; set; } = new HashSet<Warranty>();
+        public DateTime PurchaseDate { get; set; }
 
+        // صاحب المنتج الحالي (هيتربط بجدول User لما الشخص الأول يجهزه)
+        public int CurrentOwnerId { get; set; }
+
+        public int ProductModelId { get; set; }
+        public ProductModel ProductModel { get; set; } = null!;
+        public ProductPassport? Passport { get; set; }
+        public ICollection<Document> Documents { get; set; } = new HashSet<Document>();
     }
 }

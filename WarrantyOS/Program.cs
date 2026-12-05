@@ -4,6 +4,7 @@ using DataAccess.Contexts;
 using DataAccess.Repositories.Classes;
 using DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using BusinessLogic.Storage;
 namespace WarrantyOS
 {
     public class Program
@@ -12,12 +13,16 @@ namespace WarrantyOS
         {
             var builder = WebApplication.CreateBuilder(args);
 
+
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<IBrandService, BrandService>();
             builder.Services.AddScoped<IProductModelService, ProductModelService>();
-            builder.Services.AddScoped<IWarrantyService, WarrantyService>();
+            builder.Services.AddScoped<IDocumentService, DocumentService>();
+            builder.Services.AddSingleton<IFileStorageService>(_ =>
+                new LocalFileStorageService(Path.Combine(builder.Environment.ContentRootPath, "PrivateUploads")));
+            builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
