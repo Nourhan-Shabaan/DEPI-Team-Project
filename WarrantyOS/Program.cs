@@ -4,6 +4,7 @@ using DataAccess.Contexts;
 using DataAccess.Repositories.Classes;
 using DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using WarrantyOS.Services;
 namespace WarrantyOS
 {
     public class Program
@@ -18,6 +19,8 @@ namespace WarrantyOS
             builder.Services.AddScoped<IBrandService, BrandService>();
             builder.Services.AddScoped<IProductModelService, ProductModelService>();
             builder.Services.AddScoped<IWarrantyService, WarrantyService>();
+            builder.Services.AddScoped<IClaimService, ClaimService>();
+            builder.Services.AddScoped<ICurrentUser, TempCurrentUser>();
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));

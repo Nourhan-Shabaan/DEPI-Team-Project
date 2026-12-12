@@ -1,0 +1,94 @@
+﻿@model IEnumerable<ClaimViewModel>
+@inject BusinessLogic.Services.Interfaces.ICurrentUser CurrentUser
+@{
+    ViewData["Title"] = "Claims";
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>Claims</h1>
+        <p>Review and follow up on warranty claims</p>
+    </div>
+    <a asp-action="Submit" class="btn btn-wos"><i class="bi bi-plus-lg me-1"></i> Submit Claim</a>
+</div>
+
+<div class="wos-card">
+    @if (!Model.Any())
+    {
+        <div class="wos-empty">
+            <i class="bi bi-clipboard-check"></i>
+            <h5 class="mt-3 text-white">No claims yet</h5>
+            <p>Submitted claims will appear here.</p>
+            <a asp-action="Submit" class="btn btn-wos mt-2">Submit Claim</a>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div class="wos-search">
+                <i class="bi bi-search"></i>
+                <input id="tableSearch" class="wos-input" placeholder="Search claims..." />
+            </div>
+            <span class="text-secondary small">@Model.Count() claim(s)</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="wos-table" id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Customer</th>
+                        <th>Submitted</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-thumb">
+                                        @if (!string.IsNullOrWhiteSpace(c.ImagePath))
+                                        {
+                                            <img src="@c.ImagePath" alt="@c.ProductName" />
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-box-seam"></i>
+                                        }
+                                    </div>
+                                    <div class="product-meta">
+                                        <div class="name">@c.ProductName</div>
+                                        <div class="sub">@c.BrandName · @c.ModelName</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@c.UserName</td>
+                            <td>@c.SubmissionDate.ToString("dd MMM yyyy")</td>
+                            <td><span class="prio prio-@c.Priority">@c.Priority</span></td>
+                            <td><span class="status-badge status-@c.ClaimStatus">@c.ClaimStatus</span></td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@c.Id" class="btn-icon" title="Details"><i class="bi bi-eye"></i></a>
+                                @if (CurrentUser.IsAdmin && c.ClaimStatus == "Pending")
+                                {
+                                    <a asp-action="Review" asp-route-id="@c.Id" class="btn-icon" title="Review"><i class="bi bi-clipboard-check"></i></a>
+                                }
+                                @if (CurrentUser.IsAdmin && (c.ClaimStatus == "Accepted" || c.ClaimStatus == "Assigned"))
+                                {
+                                    <a asp-action="Assign" asp-route-id="@c.Id" class="btn-icon" title="Assign service center"><i class="bi bi-tools"></i></a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/table-page.js" asp-append-version="true"></script>
+}

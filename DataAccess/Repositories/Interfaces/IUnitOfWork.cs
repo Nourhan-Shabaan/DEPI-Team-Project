@@ -6,6 +6,7 @@
         IProductModelRepository ProductModels { get; }
         IWarrantyRepository Warranties { get; }
         IProductRepository Products { get; }
+        IWarrantyClaimRepository Claims { get; }
         Task<int> SaveChangesAsync();
     }
 }

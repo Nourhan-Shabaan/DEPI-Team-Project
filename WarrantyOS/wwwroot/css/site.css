@@ -506,3 +506,83 @@ select.wos-input {
     color: var(--wos-muted);
     font-size: .8rem;
 }
+
+/* ---------- Claim status badges ---------- */
+.status-Pending {
+    background: rgba(245,158,11,.15);
+    color: #fbbf24;
+    border-color: rgba(245,158,11,.45);
+}
+
+.status-Accepted {
+    background: rgba(59,130,246,.15);
+    color: #7db3fa;
+    border-color: rgba(59,130,246,.45);
+}
+
+.status-Rejected {
+    background: rgba(200,40,58,.15);
+    color: #f09aa3;
+    border-color: rgba(200,40,58,.45);
+}
+
+.status-Assigned {
+    background: rgba(139,92,246,.15);
+    color: #b79cf8;
+    border-color: rgba(139,92,246,.45);
+}
+
+.status-InProgress {
+    background: rgba(6,182,212,.15);
+    color: #67d6e8;
+    border-color: rgba(6,182,212,.45);
+}
+
+.status-Completed {
+    background: rgba(25,135,84,.15);
+    color: #6ee7a8;
+    border-color: rgba(25,135,84,.45);
+}
+
+/* ---------- Priority ---------- */
+.prio {
+    font-weight: 700;
+    font-size: .82rem;
+}
+
+.prio-Low {
+    color: #9a9aa5;
+}
+
+.prio-Medium {
+    color: #fbbf24;
+}
+
+.prio-High {
+    color: #f09aa3;
+}
+
+/* ---------- Warranty check box ---------- */
+.warranty-check {
+    display: none;
+    border-radius: 12px;
+    padding: .8rem 1rem;
+    font-weight: 600;
+    font-size: .9rem;
+    border: 1px solid;
+    margin-bottom: 1rem;
+}
+
+    .warranty-check.ok {
+        display: block;
+        background: rgba(25,135,84,.15);
+        border-color: rgba(25,135,84,.5);
+        color: #6ee7a8;
+    }
+
+    .warranty-check.bad {
+        display: block;
+        background: rgba(200,40,58,.15);
+        border-color: rgba(200,40,58,.5);
+        color: #f09aa3;
+    }
