@@ -1,0 +1,19 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Create account"; }
+<section class="auth-wrap register-wrap">
+  <div class="auth-card">
+    <div class="eyebrow"><span></span> GET STARTED</div><h1>Create account<span class="accent">.</span></h1>
+    <p class="muted">Join WarrantyOS to keep your products protected.</p>
+    <form asp-action="Register" method="post" class="form-stack">
+      <div asp-validation-summary="ModelOnly" class="validation"></div>
+      <label asp-for="FullName"></label><input asp-for="FullName" autocomplete="name" placeholder="Your full name" /><span asp-validation-for="FullName" class="validation"></span>
+      <label asp-for="Email"></label><input asp-for="Email" autocomplete="email" placeholder="you@example.com" /><span asp-validation-for="Email" class="validation"></span>
+      <label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" placeholder="At least 8 characters" /><span class="hint">Use uppercase, lowercase, a number and a symbol.</span><span asp-validation-for="Password" class="validation"></span>
+      <label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="Repeat your password" /><span asp-validation-for="ConfirmPassword" class="validation"></span>
+      <button class="button primary full" type="submit">Create account <span>→</span></button>
+    </form>
+    <div class="auth-bottom">Already registered? <a asp-action="Login">Sign in</a></div>
+  </div>
+  <aside class="auth-art"><div class="glow"></div><div class="shield">✓</div><div class="art-kicker">PROTECTION<br />STARTS HERE.</div><p>A little peace of mind, from day one.</p><div class="art-line"></div><small>IDENTITY • TRUST • CONTROL</small></aside>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

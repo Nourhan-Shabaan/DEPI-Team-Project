@@ -1,0 +1,17 @@
+@model IReadOnlyList<UserSummaryDto>
+@{ ViewData["Title"] = "User Management"; }
+<section class="content-page">
+  <div class="dashboard-heading"><div><div class="eyebrow"><span></span> ADMINISTRATION <b>·</b> ACCOUNTS</div><h1>User Management<span class="accent">.</span></h1><p class="muted">Manage user details, roles and account status.</p></div><a class="button primary" asp-action="CreateUser"><i class="bi bi-person-plus"></i> Add user</a></div>
+  <div class="stats-row compact-stats"><div class="stat-card"><span>Total accounts</span><strong>@Model.Count</strong></div><div class="stat-card"><span>Active accounts</span><strong>@Model.Count(user => user.IsActive)</strong></div><div class="stat-card"><span>Administrators</span><strong>@Model.Count(user => user.Roles.Contains("Admin"))</strong></div></div>
+  <div class="panel table-panel"><div class="table-top"><div><h2>All users</h2><span class="muted">Account directory</span></div><div class="table-tools"><label class="directory-search"><i class="bi bi-search"></i><input id="userSearch" type="search" placeholder="Search users..." /></label><span class="count-pill">@Model.Count accounts</span></div></div>
+  <div class="table-scroll"><table id="usersTable"><thead><tr><th>USER</th><th>ROLE</th><th>STATUS</th><th>CREATED</th><th class="align-right">ACTIONS</th></tr></thead><tbody>
+  @foreach (var user in Model) { <tr><td><div class="user-cell"><span class="avatar small">@user.FullName.FirstOrDefault()</span><div><strong>@user.FullName</strong><small>@user.Email</small></div></div></td><td><div class="chips">@foreach (var role in user.Roles) { <span class="role-chip">@role</span> }</div></td><td><span class="status @(user.IsActive ? "active" : "inactive")"><i></i>@(user.IsActive ? "Active" : "Disabled")</span></td><td>@user.CreatedOnUtc.ToLocalTime().ToString("dd MMM yyyy")</td><td><div class="row-actions"><a class="icon-button" title="Edit" asp-action="EditUser" asp-route-id="@user.Id"><i class="bi bi-pencil"></i></a><form asp-action="ToggleActive" asp-route-id="@user.Id" method="post"><button class="icon-button @(user.IsActive ? "danger-text" : "")" title="@(user.IsActive ? "Deactivate" : "Activate")"><i class="bi @(user.IsActive ? "bi-person-slash" : "bi-person-check")"></i></button></form><form asp-action="DeleteUser" asp-route-id="@user.Id" method="post" onsubmit="return confirm('Permanently delete @user.FullName?')"><button class="icon-button danger-text" title="Delete user"><i class="bi bi-trash3"></i></button></form></div></td></tr> }
+  @if (Model.Count == 0) { <tr><td colspan="5" class="empty-row">No accounts yet.</td></tr> }
+  </tbody></table></div></div>
+</section>
+@section Scripts { <script>
+  document.getElementById('userSearch')?.addEventListener('input', event => {
+    const query = event.target.value.toLowerCase();
+    document.querySelectorAll('#usersTable tbody tr').forEach(row => row.hidden = !row.innerText.toLowerCase().includes(query));
+  });
+</script> }

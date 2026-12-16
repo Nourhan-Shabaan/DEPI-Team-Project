@@ -1,0 +1,29 @@
+﻿@model ProductFormViewModel
+
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="Name" class="wos-label"></label>
+    <input asp-for="Name" class="wos-input" placeholder="e.g. Samsung Galaxy S24" autofocus />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ProductModelId" class="wos-label"></label>
+    <select asp-for="ProductModelId" asp-items="Model.ProductModels" class="wos-input">
+        <option value="0">Select a model...</option>
+    </select>
+    <span asp-validation-for="ProductModelId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="SerialNumber" class="wos-label"></label>
+    <input asp-for="SerialNumber" class="wos-input" placeholder="e.g. SN123456" />
+    <span asp-validation-for="SerialNumber" class="text-danger"></span>
+</div>
+
+<div class="mb-4">
+    <label asp-for="PurchaseDate" class="wos-label"></label>
+    <input asp-for="PurchaseDate" type="date" class="wos-input" />
+    <span asp-validation-for="PurchaseDate" class="text-danger"></span>
+</div>

@@ -1,0 +1,22 @@
+@model ProfileViewModel
+@{ ViewData["Title"] = "My profile"; }
+<section class="content-page">
+  <div class="page-heading"><div><div class="eyebrow"><span></span> ACCOUNT SETTINGS</div><h1>My profile<span class="accent">.</span></h1><p class="muted">Keep your personal details up to date.</p></div><div class="avatar profile-avatar">@if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath)) { <img src="@Model.ProfileImagePath" alt="Profile photo" /> } else { @Model.FullName.FirstOrDefault() }</div></div>
+  <div class="panel profile-panel"><form asp-action="Index" method="post" enctype="multipart/form-data" class="form-stack">
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label asp-for="FullName"></label><input asp-for="FullName" autocomplete="name" /><span asp-validation-for="FullName" class="validation"></span>
+    <label asp-for="Email"></label><input asp-for="Email" readonly /><span class="hint">Contact an administrator to change your email.</span>
+    <label asp-for="PhoneNumber"></label><input asp-for="PhoneNumber" autocomplete="tel" placeholder="Add a phone number" /><span asp-validation-for="PhoneNumber" class="validation"></span>
+    <label asp-for="Photo"></label><div class="photo-upload"><label class="upload-button" for="Photo">＋ Choose a photo</label><input asp-for="Photo" accept="image/png,image/jpeg,image/webp" /><span class="hint">PNG, JPEG or WebP · up to 2 MB</span></div><span asp-validation-for="Photo" class="validation"></span>
+    <div class="form-actions"><button class="button primary" type="submit">Save changes <span>→</span></button></div>
+  </form></div>
+</section>
+@section Scripts { <script>
+  document.getElementById('Photo')?.addEventListener('change', function (event) {
+    const file = event.target.files?.[0]; if (!file) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) return;
+    const preview = document.querySelector('.profile-avatar'); if (!preview) return;
+    const image = document.createElement('img'); image.alt = 'Profile photo preview'; image.src = URL.createObjectURL(file);
+    preview.replaceChildren(image); preview.classList.add('photo-pop');
+  });
+</script> }

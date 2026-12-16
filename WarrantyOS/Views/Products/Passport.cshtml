@@ -1,0 +1,102 @@
+﻿@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = "Digital Passport";
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1><i class="bi bi-patch-check me-2"></i>Digital Product Passport</h1>
+        <p>@Model.Name - @Model.BrandName @Model.ModelName</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-wos">Manage Product</a>
+        <a asp-action="Index" class="btn btn-wos-outline">Back</a>
+    </div>
+</div>
+@if (!string.IsNullOrEmpty(Model.PublicToken))
+{
+    <div class="wos-card mb-4">
+        <h5 class="text-white mb-3">QR Code</h5>
+        <div class="d-flex flex-wrap gap-4 align-items-center">
+            <img src="@Url.Action("Qr", "Products", new { id = Model.Id })"
+                 width="180" height="180" alt="Product QR Code"
+                 style="background:#fff;padding:8px;border-radius:12px" />
+            <div>
+                <p class="text-secondary">Scanning this code opens a public page with limited product info only.</p>
+                <a href="/public/product/@Model.PublicToken" target="_blank" class="btn btn-wos-outline me-2">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Open public page
+                </a>
+                <a href="@Url.Action("Qr", "Products", new { id = Model.Id })" download="product-@(Model.Id)-qr.png"
+                   class="btn btn-wos">
+                    <i class="bi bi-download me-1"></i> Download QR
+                </a>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="wos-card mb-4">
+    <h5 class="text-white mb-3">Product Information</h5>
+    <table class="wos-table">
+        <tbody>
+            <tr><th>Product</th><td>@Model.Name</td></tr>
+            <tr><th>Brand</th><td>@Model.BrandName</td></tr>
+            <tr><th>Model</th><td>@Model.ModelName</td></tr>
+            <tr><th>Category</th><td>@Model.Category</td></tr>
+            <tr><th>Serial Number</th><td>@Model.SerialNumber</td></tr>
+            <tr><th>Purchase Date</th><td>@Model.PurchaseDate.ToString("dd/MM/yyyy")</td></tr>
+            <tr><th>Registered On</th><td>@Model.CreatedOn?.ToString("dd/MM/yyyy")</td></tr>
+            <tr>
+                <th>Verification</th>
+                <td><span class="badge-wos">User-entered data</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="wos-card mb-4">
+    <h5 class="text-white mb-3">Owner Information</h5>
+    <p class="text-secondary mb-0">Will be shown here after the login module is connected.</p>
+</div>
+
+<div class="wos-card mb-4">
+    <h5 class="text-white mb-3">Documents (@Model.Documents.Count)</h5>
+    @if (!Model.Documents.Any())
+    {
+        <p class="text-secondary mb-0">No documents uploaded yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="wos-table">
+                <thead>
+                    <tr><th>Type</th><th>File</th><th>Uploaded</th><th class="text-end">Download</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.Documents)
+                    {
+                        <tr>
+                            <td><span class="badge-wos">@d.DocumentType</span></td>
+                            <td>@d.FileName</td>
+                            <td>@d.UploadedOn?.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">
+                                <a asp-controller="Documents" asp-action="Download" asp-route-id="@d.Id"
+                                   class="btn-icon" title="Download"><i class="bi bi-download"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="wos-card mb-4">
+    <h5 class="text-white mb-3">Warranty</h5>
+    <p class="text-secondary mb-0">Warranty details will appear here once the Warranty module is connected.</p>
+</div>
+
+<div class="wos-card">
+    <h5 class="text-white mb-3">Repair History</h5>
+    <p class="text-secondary mb-0">Repair records will appear here once the Repair module is connected.</p>
+</div>
