@@ -1,0 +1,61 @@
+﻿@model DataAccess.Models.ServiceCenter
+
+@{
+    ViewData["Title"] = "Edit Service Center";
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>Edit Service Center</h1>
+        <p>Update service center information</p>
+    </div>
+</div>
+
+<div class="wos-card wos-form-card">
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="ServiceCenterID" />
+
+        <div class="mb-3">
+            <label asp-for="CenterName" class="wos-label"></label>
+            <input asp-for="CenterName" class="wos-input" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PhoneNumber" class="wos-label"></label>
+            <input asp-for="PhoneNumber" class="wos-input" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="wos-label"></label>
+            <input asp-for="Email" class="wos-input" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CenterStatus" class="wos-label"></label>
+            <select asp-for="CenterStatus" class="wos-input">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Country" class="wos-label"></label>
+            <input asp-for="Country" class="wos-input" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="City" class="wos-label"></label>
+            <input asp-for="City" class="wos-input" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Street" class="wos-label"></label>
+            <input asp-for="Street" class="wos-input" />
+        </div>
+
+        <button type="submit" class="btn btn-wos">Update</button>
+        <a asp-action="Index" class="btn btn-wos-outline">Back</a>
+
+    </form>
+</div>

@@ -1,0 +1,49 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WarrantyOS</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Presentation.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="wos-navbar">
+            <a class="wos-brand" asp-controller="Home" asp-action="Index">
+    <svg class="wos-logo" viewBox="0 0 24 24" fill="none"
+         xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"
+              stroke="currentColor" stroke-width="2"
+              stroke-linejoin="round"/>
+        <path d="M8.5 12L11 14.5L15.5 9.5"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    WarrantyOS
+</a>
+
+            <div class="wos-nav">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="ServiceCenters" asp-action="Index">Service Centers</a>
+                <a asp-controller="Repairs" asp-action="Index">Repairs</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="wos-container">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

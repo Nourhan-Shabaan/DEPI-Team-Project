@@ -1,0 +1,34 @@
+﻿@model DataAccess.Models.Repairs.Repair
+
+@{
+    ViewData["Title"] = "Delete Repair";
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>Delete Repair</h1>
+        <p>Are you sure you want to delete this repair?</p>
+    </div>
+</div>
+
+<div class="wos-card wos-form-card">
+
+    <h5 class="text-white mb-3">Repair Details</h5>
+
+    <p><strong>Diagnosis:</strong> @Model.Diagnosis</p>
+    <p><strong>Repair Cost:</strong> @Model.RepairCost.ToString("N2")</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="RepairID" />
+
+        <button type="submit" class="wos-action-btn wos-action-delete">
+            Delete Repair
+        </button>
+
+        <a asp-action="Index" class="btn btn-wos-outline">
+            Cancel
+        </a>
+    </form>
+
+</div>
