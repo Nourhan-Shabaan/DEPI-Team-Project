@@ -58,7 +58,7 @@ Paper invoices and warranty cards get lost, nobody knows whether a warranty is s
 | ![Login](docs/screenshots/login.png) <br> **Authentication** | ![Admin Panel](docs/screenshots/admin-panel.png) <br> **Admin Panel** | ![Users](docs/screenshots/users.png) <br> **User Management** |
 | ![Roles](docs/screenshots/roles.png) <br> **Roles & Permissions** | ![Products](docs/screenshots/products.png) <br> **Products** | ![Models](docs/screenshots/models.png) <br> **Brands & Models** |
 | ![Warranties](docs/screenshots/warranties.png) <br> **Warranty Management** | ![Documents](docs/screenshots/documents.png) <br> **Documents Vault** | ![QR Code](docs/screenshots/qr-code.png) <br> **QR Identifier** |
-| ![Passport](docs/screenshots/passport.png) <br> **Public Passport Page** | ![Repairs](docs/screenshots/repairs.png) <br> **Repair Requests** | ![Claims](docs/screenshots/claims.png) <br> **Warranty Claims** |
+| ![Repairs](docs/screenshots/repairs.png) <br> **Repair Requests** | ![Claims](docs/screenshots/claims.png) <br> **Warranty Claims** | |
 
 ---
 
@@ -159,8 +159,8 @@ Request ──► Controller ──► Service (business rules) ──► Reposi
 ### 1. Clone
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Nourhan-Shabaan/DEPI-Team-Project.git
+cd DEPI-Team-Project
 ```
 
 ### 2. Configure
@@ -222,12 +222,12 @@ Open `https://localhost:7066` (check the console output for the exact port) and 
 
 | Name | Role / Module |
 |---|---|
-| **Nourhan Shabaan** | <!-- e.g. User Management --> |
-| **Mariam Shenode** | <!-- e.g. Products & Digital Passport --> |
-| **Ahmed Atef** | <!-- e.g. Services (Brands, Models, Warranties) --> |
-| **Nasser Elnakib** | <!-- e.g. Repairs & Claims --> |
+| **Nourhan Shabaan** | UI/UX Design · User Management |
+| **Mariam Shenode** | UI/UX Design · Product Management |
+| **Ahmed Atef** | Claims & Warranties Management |
+| **Nasser Elnakib** | Repairs & Service Center Management |
 
-**Supervisor:** <!-- Supervisor name -->
+
 
 Built as a graduation project under the **Digital Egypt Pioneers Initiative (DEPI)** at **ITC**. Many thanks to our instructors and mentors for their guidance.
 
