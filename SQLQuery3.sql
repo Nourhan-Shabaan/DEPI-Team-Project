@@ -1,0 +1,2 @@
+﻿DROP TABLE IF EXISTS Repairs;
+DROP TABLE IF EXISTS ServiceCenters;

@@ -1,0 +1,145 @@
+﻿@model QrCodePageViewModel
+@{
+    ViewData["Title"] = "QR Code";
+    var hasProduct = Model.SelectedId is not null;
+    var hasToken = hasProduct && !string.IsNullOrEmpty(Model.PublicToken);
+    var qrUrl = hasProduct ? Url.Action("Qr", "Products", new { id = Model.SelectedId }) : null;
+}
+
+<section class="content-page fg-page">
+    <div class="fg-head">
+        <div>
+            <div class="eyebrow"><span></span> PRODUCT PASSPORT · QR IDENTIFIER</div>
+            <h1>QR Code Identifier</h1>
+            <p class="muted">Generate and scan digital QR codes for instant physical-to-digital passport access.</p>
+        </div>
+        @if (Model.Products.Count > 1)
+        {
+            <form method="get" asp-action="QrCode" class="fg-picker">
+                <label for="qrProduct">PRODUCT</label>
+                <select id="qrProduct" name="id" class="wos-input" onchange="this.form.submit()">
+                    @foreach (var p in Model.Products)
+                    {
+                        <option value="@p.Id" selected="@(p.Id == Model.SelectedId)">@p.Name · @p.SerialNumber</option>
+                    }
+                </select>
+            </form>
+        }
+    </div>
+
+    @if (!hasProduct)
+    {
+        <div class="fg-card fg-empty">
+            <i class="bi bi-qr-code"></i>
+            <h3>No QR codes yet</h3>
+            <p>Every registered product gets its own public QR code. Register a product to generate one.</p>
+            <a asp-action="Create" class="button primary">Register New Product</a>
+        </div>
+    }
+    else
+    {
+        <div class="fg-card fg-strip">
+            <div><span class="fg-strip-ic"><i class="bi bi-qr-code-scan"></i></span><span><small>ENCODING</small><strong>QR · ECC LEVEL Q</strong></span></div>
+            <div><span class="fg-strip-ic green"><i class="bi bi-shield-check"></i></span><span><small>PUBLIC TOKEN</small><strong>@(hasToken ? Model.PublicToken![..Math.Min(8, Model.PublicToken.Length)].ToUpperInvariant() + "…" : "—")</strong></span></div>
+            <div><span class="fg-strip-ic"><i class="bi bi-box-seam"></i></span><span><small>LINKED PRODUCT</small><strong>@Model.Name</strong></span></div>
+            <div><span class="fg-strip-ic"><i class="bi bi-clock-history"></i></span><span><small>REGISTERED</small><strong>@(Model.RegisteredOn?.ToString("MMM dd, yyyy") ?? "—")</strong></span></div>
+        </div>
+
+        <div class="fg-trio">
+            <!-- Physical Link Matrix -->
+            <article class="fg-card fg-panel">
+                <header>
+                    <h3><i class="bi bi-qr-code"></i> Physical Link Matrix</h3>
+                    @if (hasToken) { <span class="fg-tag">PUBLIC LINK ACTIVE</span> }
+                </header>
+                <div class="fg-qrbox">
+                    @if (hasToken)
+                    {
+                        <img src="@qrUrl" alt="QR code for @Model.Name" id="qrImage" />
+                        <p><i class="bi bi-dot"></i> Scan to view the public product passport</p>
+                    }
+                    else
+                    {
+                        <p class="muted">This product has no public token yet.</p>
+                    }
+                </div>
+                <footer>
+                    <div><small>CHECKSUM</small><code>@Model.Checksum</code></div>
+                    @if (hasToken)
+                    {
+                        <button type="button" class="fg-link" data-copy="@Model.PublicUrl"><i class="bi bi-clipboard"></i> COPY PAYLOAD</button>
+                    }
+                </footer>
+            </article>
+
+            <!-- Bound Hardware Asset -->
+            <article class="fg-card fg-panel">
+                <header>
+                    <h3><i class="bi bi-cpu"></i> Bound Hardware Asset</h3>
+                    <span class="fg-live"></span>
+                </header>
+                <div class="fg-asset-img">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.Name" />
+                    }
+                    else
+                    {
+                        <div class="fg-ph"><i class="bi bi-image"></i><span>No photo yet</span></div>
+                    }
+                    <span class="fg-node">ASSET #@Model.SelectedId!.Value.ToString("0000")</span>
+                </div>
+                <dl class="fg-kv">
+                    <div class="full"><dt>DEVICE</dt><dd>@Model.BrandName @Model.ModelName</dd></div>
+                    <div><dt>SERIAL</dt><dd class="mono">@Model.SerialNumber</dd></div>
+                    <div><dt>DIGITAL PASSPORT ID</dt><dd class="mono red">@Model.PassportCode</dd></div>
+                    <div class="full"><dt>PUBLIC LINK</dt><dd class="mono small">@(hasToken ? Model.PublicUrl : "—")</dd></div>
+                </dl>
+                <footer>
+                    <span class="fg-ok"><i class="bi bi-shield-lock"></i> Only limited product info is public</span>
+                    @if (hasToken) { <a href="/public/product/@Model.PublicToken" target="_blank" rel="noopener" class="fg-link">OPEN <i class="bi bi-box-arrow-up-right"></i></a> }
+                </footer>
+            </article>
+
+            <!-- Export Configuration -->
+            <article class="fg-card fg-panel">
+                <header>
+                    <h3><i class="bi bi-sliders"></i> Export Configuration</h3>
+                    <i class="bi bi-gear fg-muted"></i>
+                </header>
+                <ul class="fg-opts">
+                    <li><span class="fg-opt-ic"><i class="bi bi-aspect-ratio"></i></span><span><small>PHYSICAL DIMENSION</small><strong>Print size: 50 × 50 mm</strong><em>Industrial packaging label spec</em></span></li>
+                    <li><span class="fg-opt-ic red"><i class="bi bi-shield-check"></i></span><span><small>ERROR CORRECTION</small><strong>Level Q</strong><em>~25% structural redundancy for harsh scuffs</em></span></li>
+                    <li><span class="fg-opt-ic"><i class="bi bi-file-earmark-image"></i></span><span><small>RASTER OUTPUT</small><strong>Format: PNG · 20 px / module</strong><em>High-resolution, print-ready image</em></span></li>
+                </ul>
+                <footer class="fg-spec">
+                    <div><small>QUIET ZONE: 4 MODULES</small></div>
+                    <div class="right"><small>COLOR: #000000 / #FFFFFF</small></div>
+                </footer>
+            </article>
+        </div>
+
+        @if (hasToken)
+        {
+            <div class="fg-actions">
+                <a class="button primary" href="@qrUrl" download="product-@(Model.SelectedId)-qr.png"><i class="bi bi-download"></i> Download QR Code</a>
+                <button type="button" class="button secondary" id="printLabel"><i class="bi bi-printer"></i> Print Label Sheet</button>
+                <button type="button" class="button secondary icon" id="shareLink" data-share-url="@Model.PublicUrl" data-share-title="@Model.Name" title="Share public link" aria-label="Share public link"><i class="bi bi-share"></i></button>
+                <span class="fg-batch">ASSET CODE <b>AP-@Model.SelectedId!.Value.ToString("0000")</b></span>
+            </div>
+
+            <!-- ورقة الطباعة: بتظهر عند الطباعة بس -->
+            <div class="fg-print-sheet" aria-hidden="true">
+                <div class="fg-print-label">
+                    <img src="@qrUrl" alt="" />
+                    <div>
+                        <strong>@Model.Name</strong>
+                        <span>@Model.BrandName @Model.ModelName</span>
+                        <span class="mono">@Model.PassportCode</span>
+                        <span class="mono">Scan for digital passport</span>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</section>

@@ -1,0 +1,63 @@
+﻿@model ClaimViewModel
+@inject BusinessLogic.Services.Interfaces.ICurrentUser CurrentUser
+@{
+    ViewData["Title"] = "Claim Details";
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>Claim <span class="status-badge status-@Model.ClaimStatus ms-2">@Model.ClaimStatus</span></h1>
+        <p>@Model.BrandName @Model.ModelName · SN: @Model.SerialNumber</p>
+    </div>
+    <div class="d-flex gap-2">
+        @if (CurrentUser.IsAdmin && Model.ClaimStatus == "Pending")
+        {
+            <a asp-action="Review" asp-route-id="@Model.Id" class="btn btn-wos"><i class="bi bi-clipboard-check me-1"></i> Review</a>
+        }
+        @if (CurrentUser.IsAdmin && (Model.ClaimStatus == "Accepted" || Model.ClaimStatus == "Assigned"))
+        {
+            <a asp-action="Assign" asp-route-id="@Model.Id" class="btn btn-wos">
+                <i class="bi bi-tools me-1"></i> @(Model.ClaimStatus == "Assigned" ? "Change Service Center" : "Assign Service Center")
+            </a>
+        }
+        <a asp-action="Index" class="btn btn-wos-outline"><i class="bi bi-arrow-left me-1"></i> Back</a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="wos-card">
+            <div class="detail-item">
+                <div class="k">Product</div>
+                <div class="v">
+                    <div class="product-cell">
+                        <div class="product-thumb">
+                            @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                            {
+                                <img src="@Model.ImagePath" alt="" />
+                            }
+                            else
+                            {
+                                <i class="bi bi-box-seam"></i>
+                            }
+                        </div>
+                        <div class="product-meta">
+                            <div class="name">@Model.ProductName</div>
+                            <div class="sub">@Model.BrandName · @Model.ModelName · SN: @Model.SerialNumber</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-item"><div class="k">Customer</div><div class="v">@Model.UserName</div></div>
+            <div class="detail-item"><div class="k">Priority</div><div class="v"><span class="prio prio-@Model.Priority">@Model.Priority</span></div></div>
+            <div class="detail-item"><div class="k">Submitted</div><div class="v">@Model.SubmissionDate.ToString("dd MMM yyyy, hh:mm tt")</div></div>
+            <div class="detail-item"><div class="k">Problem</div><div class="v">@Model.ProblemDescription</div></div>
+            @if (!string.IsNullOrWhiteSpace(Model.RejectionReason))
+            {
+                <div class="detail-item"><div class="k">Rejection Reason</div><div class="v">@Model.RejectionReason</div></div>
+            }
+            <div class="detail-item"><div class="k">Service Center</div><div class="v">@(Model.ServiceCenterName ?? "-")</div></div>
+            <div class="detail-item"><div class="k">Last Updated</div><div class="v">@(Model.ModifiedOn?.ToString("dd MMM yyyy, hh:mm tt") ?? "-")</div></div>
+        </div>
+    </div>
+</div>

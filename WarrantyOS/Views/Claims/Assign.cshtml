@@ -1,0 +1,34 @@
+﻿@model AssignServiceCenterViewModel
+@{
+    ViewData["Title"] = "Assign Service Center";
+}
+
+<div class="wos-form-wrap">
+    <div class="wos-form-card">
+        <div class="icon-circle"><i class="bi bi-tools"></i></div>
+        <h2>@(Model.Claim!.ClaimStatus == "Assigned" ? "Change Service Center" : "Assign Service Center")</h2>
+        <p class="sub">@Model.Claim.ProductName · @Model.Claim.UserName</p>
+
+        <form asp-action="Assign" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="ClaimId" />
+
+            <div class="mb-4">
+                <label asp-for="ServiceCenterID" class="wos-label"></label>
+                <select asp-for="ServiceCenterID" asp-items="Model.ServiceCenters" class="wos-input">
+                    <option value="0">-- Select service center --</option>
+                </select>
+                <span asp-validation-for="ServiceCenterID" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-wos flex-fill"><i class="bi bi-check-lg me-1"></i> Save</button>
+                <a asp-action="Details" asp-route-id="@Model.ClaimId" class="btn btn-wos-outline flex-fill text-center">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

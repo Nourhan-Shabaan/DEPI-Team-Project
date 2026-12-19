@@ -1,0 +1,137 @@
+﻿@model DocumentsPageViewModel
+@{
+    ViewData["Title"] = "Documents";
+    var canUpload = Model.Products.Any();
+}
+
+<section class="content-page fg-page">
+    <div class="fg-head">
+        <div>
+            <div class="eyebrow"><span></span> DOCUMENT VAULT · ALL PRODUCTS</div>
+            <h1>Documents Management</h1>
+            <p class="muted">Verified invoices, warranty certificates and proof of purchase in one place.</p>
+        </div>
+        <span class="count-pill"><i class="bi bi-files me-1"></i> @Model.Total document@(Model.Total == 1 ? "" : "s")</span>
+    </div>
+
+    <div class="fg-trio">
+        <!-- Upload New File -->
+        <article class="fg-card fg-panel">
+            <header>
+                <h3>Upload New File</h3>
+                <i class="bi bi-cloud-arrow-up fg-red"></i>
+            </header>
+            @if (!canUpload)
+            {
+                <p class="fg-lead">Register a product first, then attach its invoice or warranty certificate here.</p>
+                <div class="fg-drop disabled"><span class="fg-drop-ic"><i class="bi bi-box-seam"></i></span><strong>No products yet</strong><small>Documents are attached to a product</small></div>
+                <footer><a asp-controller="Products" asp-action="Create" class="fg-link">REGISTER A PRODUCT <i class="bi bi-arrow-right"></i></a></footer>
+            }
+            else
+            {
+                <p class="fg-lead">Attach your purchase invoice or warranty certificate directly to a product.</p>
+                <form id="docUploadForm" asp-controller="Documents" asp-action="Upload" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="returnTo" value="documents" />
+                    <div class="fg-fields">
+                        <label>PRODUCT
+                            <select name="productId" class="wos-input" required asp-items="Model.Products"></select>
+                        </label>
+                        <label>DOCUMENT TYPE
+                            <select name="documentType" class="wos-input">
+                                <option value="Invoice">Invoice</option>
+                                <option value="WarrantyCertificate">Warranty Certificate</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="fg-drop" id="dropZone" for="docFile">
+                        <span class="fg-drop-ic"><i class="bi bi-file-earmark-arrow-up"></i></span>
+                        <strong id="dropText">Drag &amp; drop files here, or<br />click to browse</strong>
+                        <small>Supports PDF, JPEG, PNG up to 5 MB</small>
+                        <input type="file" id="docFile" name="file" accept=".pdf,.jpg,.jpeg,.png" required />
+                    </label>
+                </form>
+                <footer>
+                    <span><i class="bi bi-lock"></i> PRIVATE VAULT</span>
+                    <span class="fg-ok">READY FOR UPLOAD</span>
+                </footer>
+            }
+        </article>
+
+        <!-- Stored Certificates -->
+        <article class="fg-card fg-panel">
+            <header>
+                <h3>Stored Certificates</h3>
+                <i class="bi bi-patch-check fg-muted"></i>
+            </header>
+            <p class="fg-lead">Warranty certificates issued by the manufacturer or seller.</p>
+            @if (!Model.Certificates.Any())
+            {
+                <div class="fg-none"><i class="bi bi-file-earmark-text"></i><span>No certificates uploaded yet</span></div>
+            }
+            else
+            {
+                <ul class="fg-files">
+                    @foreach (var d in Model.Certificates) { <partial name="_DocumentRow" model="d" /> }
+                </ul>
+            }
+            <footer>
+                <span>@Model.Certificates.Count RECORD@(Model.Certificates.Count == 1 ? "" : "S")</span>
+                <span class="fg-ok">OWNER ACCESS ONLY</span>
+            </footer>
+        </article>
+
+        <!-- Invoices -->
+        <article class="fg-card fg-panel">
+            <header>
+                <h3>Invoices &amp; Receipts</h3>
+                <i class="bi bi-receipt fg-muted"></i>
+            </header>
+            <p class="fg-lead">Proof of purchase used to validate your warranty claims.</p>
+            @if (!Model.Invoices.Any())
+            {
+                <div class="fg-none"><i class="bi bi-receipt"></i><span>No invoices uploaded yet</span></div>
+            }
+            else
+            {
+                <ul class="fg-files">
+                    @foreach (var d in Model.Invoices) { <partial name="_DocumentRow" model="d" /> }
+                </ul>
+            }
+            <footer>
+                <span>@Model.Invoices.Count RECORD@(Model.Invoices.Count == 1 ? "" : "S")</span>
+                <span class="fg-ok">OWNER ACCESS ONLY</span>
+            </footer>
+        </article>
+    </div>
+
+    <div class="fg-note">
+        <span class="dot"></span>
+        <p>All files are stored privately and can only be opened or downloaded by their owner.</p>
+        @if (canUpload)
+        {
+            <button type="submit" form="docUploadForm" class="button primary"><i class="bi bi-cloud-arrow-up"></i> Upload Files</button>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input = document.getElementById('docFile');
+            const zone = document.getElementById('dropZone');
+            const text = document.getElementById('dropText');
+            if (!input || !zone) return;
+            const original = text.innerHTML;
+            const show = () => {
+                if (input.files.length) { text.textContent = input.files[0].name; zone.classList.add('filled'); }
+                else { text.innerHTML = original; zone.classList.remove('filled'); }
+            };
+            input.addEventListener('change', show);
+            ['dragenter', 'dragover'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('over'); }));
+            ['dragleave', 'drop'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.remove('over'); }));
+            zone.addEventListener('drop', ev => {
+                if (ev.dataTransfer?.files?.length) { input.files = ev.dataTransfer.files; show(); }
+            });
+        })();
+    </script>
+}

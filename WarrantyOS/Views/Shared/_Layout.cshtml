@@ -1,0 +1,155 @@
+@using Microsoft.AspNetCore.Identity
+@using UserAdministration.DataAccess.Models
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var initials = User.Identity?.Name?.FirstOrDefault().ToString().ToUpperInvariant() ?? "U";
+
+    var currentUser = isSignedIn ? await UserManager.GetUserAsync(User) : null;
+    var avatarUrl = currentUser?.ProfileImagePath;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · WarrantyOS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/css/wos-modules.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/wos-figma.css" asp-append-version="true" />
+</head>
+<body class="@(isSignedIn ? "signed-in" : "signed-out")">
+    @if (isSignedIn)
+    {
+        <div class="workspace">
+            <aside class="sidebar" id="appSidebar">
+                <a class="side-brand" asp-controller="Dashboard" asp-action="Index"><span class="side-brand-icon"><i class="bi bi-shield-check"></i></span><span><strong>Warranty<span>OS</span></strong><small>YOUR PRODUCT. YOUR PROOF.</small></span></a>
+                <div class="sidebar-caption">WORKSPACE</div>
+                <nav class="side-nav" aria-label="Main navigation">
+                    <a class="side-link @((currentController == "Dashboard" || (currentController == "Admin" && currentAction == "Index")) ? "selected" : "")" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+
+                    <div class="side-section">PRODUCT OPERATIONS</div>
+                    <a class="side-link @(currentController == "Products" && currentAction != "Passport" && currentAction != "QrCode" ? "selected" : "")" asp-controller="Products" asp-action="Index"><i class="bi bi-box-seam"></i><span>Products</span></a>
+                    <a class="side-link @(currentController == "Brands" ? "selected" : "")" asp-controller="Brands" asp-action="Index"><i class="bi bi-tags"></i><span>Brands</span></a>
+                    <a class="side-link @(currentController == "ProductModels" ? "selected" : "")" asp-controller="ProductModels" asp-action="Index"><i class="bi bi-cpu"></i><span>Product Models</span></a>
+                    <a class="side-link @(currentController == "Warranties" ? "selected" : "")" asp-controller="Warranties" asp-action="Index"><i class="bi bi-shield-check"></i><span>Warranty Management</span></a>
+                    <a class="side-link @(currentController == "Products" && currentAction == "Passport" ? "selected" : "")" asp-controller="Products" asp-action="Index"><i class="bi bi-upc-scan"></i><span>Digital Product Passport</span></a>
+                    <a class="side-link @(currentController == "Documents" ? "selected" : "")" asp-controller="Documents" asp-action="Index"><i class="bi bi-folder2-open"></i><span>Documents</span></a>
+                    <a class="side-link @(currentController == "Products" && currentAction == "QrCode" ? "selected" : "")" asp-controller="Products" asp-action="QrCode"><i class="bi bi-qr-code"></i><span>QR Code</span></a>
+                    <a class="side-link @(currentController == "Repairs" ? "selected" : "")" asp-controller="Repairs" asp-action="Index"><i class="bi bi-tools"></i><span>Maintenance Request</span></a>
+                    <a class="side-link @(currentController == "ServiceCenters" ? "selected" : "")" asp-controller="ServiceCenters" asp-action="Index"><i class="bi bi-geo-alt"></i><span>Service Centers &amp; Spare Parts</span></a>
+                    <a class="side-link @(currentController == "OwnershipTransfer" ? "selected" : "")" asp-controller="OwnershipTransfer" asp-action="Index"><i class="bi bi-arrow-left-right"></i><span>Ownership Transfer</span></a>
+                    <a class="side-link @(currentController == "Claims" ? "selected" : "")" asp-controller="Claims" asp-action="Index"><i class="bi bi-file-earmark-text"></i><span>Claims</span></a>
+                    @* <span class="side-link unavailable"><i class="bi bi-arrow-left-right"></i><span>Ownership Transfer</span></span>
+                    <span class="side-link unavailable"><i class="bi bi-bell"></i><span>Notifications</span></span> *@
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="side-section">USER &amp; ACCESS</div>
+                        <a class="side-link @(currentController == "Admin" && currentAction != "Index" && currentAction != "Roles" ? "selected" : "")" asp-controller="Admin" asp-action="Users"><i class="bi bi-people"></i><span>User Management</span></a>
+                        <a class="side-link @(currentController == "Admin" && currentAction == "Roles" ? "selected" : "")" asp-controller="Admin" asp-action="Roles"><i class="bi bi-person-lock"></i><span>Roles &amp; Permissions</span></a>
+                    }
+                    <a class="side-link @(currentController == "Profile" ? "selected" : "")" asp-controller="Profile" asp-action="Index"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <div class="security-note"><i class="bi bi-shield-lock"></i><span><strong>SECURE SESSION</strong><small>Role-based access active</small></span><i class="bi bi-three-dots"></i></div>
+                    <div class="side-user">
+                        <span class="avatar side-avatar">
+                            @if (!string.IsNullOrWhiteSpace(avatarUrl))
+                            {
+                                <img src="@avatarUrl" alt="@User.Identity?.Name" width="36" height="36" style="width:36px;height:36px;object-fit:cover;border-radius:50%;display:block;" />
+                            }
+                            else
+                            {
+                                @initials
+                            }
+                        </span>
+                        <span class="side-user-copy"><strong>@User.Identity?.Name</strong><small>@(User.IsInRole("Admin") ? "System administrator" : User.IsInRole("Technician") ? "Service technician" : "WarrantyOS member")</small></span>
+                        <form asp-controller="Account" asp-action="Logout" method="post"><button class="side-logout" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button></form>
+                    </div>
+                </div>
+            </aside>
+            <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close navigation"></button>
+            <div class="app-main">
+                <header class="app-topbar">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="appSidebar"><i class="bi bi-list"></i></button>
+                    <div class="system-state"><span class="state-pulse"></span><span><small>SYSTEM STATUS</small><strong>ACCESS CONTROL ACTIVE</strong></span></div>
+                    <div class="topbar-spacer"></div>
+                    <form class="global-search" asp-controller="Admin" asp-action="Users" method="get" role="search">
+                        <i class="bi bi-search"></i>
+                        <input type="search" id="globalSearchInput" name="search" placeholder="Search users, roles..." autocomplete="off" />
+                        <kbd>⌘ K</kbd>
+                    </form>
+                    <span class="topbar-divider"></span>
+                    <button class="top-icon" title="Notifications"><i class="bi bi-bell"></i><span></span></button>
+                    <a class="top-avatar" asp-controller="Profile" asp-action="Index" title="My profile">
+                        @if (!string.IsNullOrWhiteSpace(avatarUrl))
+                        {
+                            <img src="@avatarUrl" alt="@User.Identity?.Name" width="38" height="38" style="width:38px;height:38px;object-fit:cover;border-radius:50%;display:block;" />
+                        }
+                        else
+                        {
+                            @initials
+                        }
+                    </a>
+                </header>
+                <main class="dashboard-canvas">
+                    @if (TempData["Success"] is string success)
+                    {
+                        <div class="toast success">✓ @success</div>
+                    }
+                    @if (TempData["Error"] is string error)
+                    {
+                        <div class="toast error">! @error</div>
+                    }
+                    @RenderBody()
+                </main>
+                <footer class="app-footer"><span>WARRANTY<span>OS</span> · IDENTITY &amp; ACCESS</span><span>SECURE SESSION <i class="bi bi-shield-check"></i></span></footer>
+            </div>
+        </div>
+    }
+    else
+    {
+        <header class="topbar">
+            <a class="brand" asp-controller="Account" asp-action="Login"><span class="brand-mark">✓</span><span>Warranty<span class="accent">OS</span></span></a>
+            <nav><a asp-controller="Account" asp-action="Login">Sign in</a><a class="nav-cta" asp-controller="Account" asp-action="Register">Create account</a></nav>
+        </header>
+        <main class="page-shell">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="toast success">✓ @success</div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="toast error">! @error</div>
+            }
+            @RenderBody()
+        </main>
+        <footer>WarrantyOS <span>·</span> Identity &amp; access management</footer>
+    }
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/wos-figma.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+            const sidebar = document.getElementById('appSidebar');
+            const scrim = document.getElementById('sidebarScrim');
+            const toggle = document.getElementById('menuToggle');
+            function closeSidebar() { sidebar?.classList.remove('open'); scrim?.classList.remove('visible'); }
+            toggle?.addEventListener('click', () => { sidebar?.classList.toggle('open'); scrim?.classList.toggle('visible'); });
+            scrim?.addEventListener('click', closeSidebar);
+            document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
+            document.addEventListener('keydown', e => {
+              if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                document.getElementById('globalSearchInput')?.focus();
+              }
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+@model AdminUserViewModel
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<label asp-for="FullName"></label><input asp-for="FullName" placeholder="Full name" /><span asp-validation-for="FullName" class="validation"></span>
+<label asp-for="Email"></label><input asp-for="Email" type="email" placeholder="name@example.com" /><span asp-validation-for="Email" class="validation"></span>
+@if (Model.Id is null) { <label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" placeholder="Temporary password" /><span asp-validation-for="Password" class="validation"></span><span class="hint">At least 8 characters with uppercase, lowercase, number and symbol.</span> }
+<label>Assign roles</label><div class="role-options">@foreach (var role in Model.AvailableRoles) { <label class="check-row"><input type="checkbox" name="SelectedRoles" value="@role" checked="@Model.SelectedRoles.Contains(role)" />@role</label> }</div>
+@if (Model.Id is not null) { <label class="check-row active-toggle"><input asp-for="IsActive" /> Account is active</label> }

@@ -1,0 +1,6 @@
+Changes (additions only - BusinessLogic / DataAccess / DB untouched, no migration needed):
+1) Products: Figma-style cards + add/change/remove product photo (from the card and from Add/Edit Product). Photos saved in WarrantyOS/wwwroot/uploads/products
+2) QR Code: new page Products/QrCode (pick product, download, print label, copy, share)
+3) Documents: new page /Documents (drag&drop upload, certificates, invoices, inspect/download/delete)
+4) Sidebar: Documents and QR Code now open their pages
+New files: wwwroot/css/wos-figma.css, wwwroot/js/wos-figma.js, Helpers/ProductImageHelper.cs

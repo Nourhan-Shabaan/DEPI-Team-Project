@@ -1,0 +1,19 @@
+﻿@model DocumentRowViewModel
+<li class="fg-file">
+    <span class="fg-file-ic @(Model.IsPdf ? "pdf" : "img")"><i class="bi @(Model.IsPdf ? "bi-file-earmark-pdf" : "bi-file-earmark-image")"></i></span>
+    <div class="fg-file-main">
+        <strong title="@Model.FileName">@Model.FileName</strong>
+        <small>@Model.ProductName · @(Model.UploadedOn?.ToString("MMM dd, yyyy") ?? "—")</small>
+    </div>
+    <span class="fg-ext">@Model.Extension</span>
+    <div class="fg-file-actions">
+        <a asp-controller="Documents" asp-action="Inspect" asp-route-id="@Model.Id" target="_blank" rel="noopener" title="Inspect" aria-label="Inspect"><i class="bi bi-eye"></i></a>
+        <a asp-controller="Documents" asp-action="Download" asp-route-id="@Model.Id" title="Download" aria-label="Download"><i class="bi bi-download"></i></a>
+        <form asp-controller="Documents" asp-action="Delete" method="post" onsubmit="return confirm('Delete this document?');">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="productId" value="@Model.ProductId" />
+            <input type="hidden" name="returnTo" value="documents" />
+            <button type="submit" class="danger" title="Delete" aria-label="Delete"><i class="bi bi-trash"></i></button>
+        </form>
+    </div>
+</li>

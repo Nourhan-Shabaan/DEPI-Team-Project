@@ -1,0 +1,109 @@
+﻿@model IEnumerable<DataAccess.Models.Repairs.Repair>
+
+@{
+    ViewData["Title"] = "Repairs";
+}
+
+<div class="wos-page-header">
+    <div>
+        <h1>Repairs</h1>
+        <p>Manage and monitor product repair records</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-wos">
+        + Add New Repair
+    </a>
+</div>
+
+<div class="wos-card">
+
+    @if (!Model.Any())
+    {
+        <div class="wos-empty">
+            <h5 class="mt-3 text-white">No repairs yet</h5>
+            <p>Repair records will appear here.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="wos-table">
+                <thead>
+                    <tr>
+                        <th>Repair ID</th>
+                        <th>Diagnosis</th>
+                        <th>Repair Details</th>
+                        <th>Repair Cost</th>
+                        <th>Repair Date</th>
+                        <th>Status</th>
+                        <th>Service Center</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var repair in Model)
+                    {
+                        <tr>
+                            <td>@repair.RepairID</td>
+                            <td>@repair.Diagnosis</td>
+                            <td>@repair.RepairDetails</td>
+                            <td>@repair.RepairCost.ToString("N2")</td>
+                            <td>@repair.RepairDate.ToString("dd/MM/yyyy")</td>
+
+                            <td>
+                                @switch (repair.Status.ToString())
+                                {
+                                    case "Pending":
+                                        <span class="status-badge status-pending">Pending</span>
+                                        break;
+
+                                    case "InProgress":
+                                        <span class="status-badge status-progress">In Progress</span>
+                                        break;
+
+                                    case "Completed":
+                                        <span class="status-badge status-active">Completed</span>
+                                        break;
+
+                                    case "Cancelled":
+                                        <span class="status-badge status-inactive">Cancelled</span>
+                                        break;
+
+                                    default:
+                                        <span class="status-badge">@repair.Status</span>
+                                        break;
+                                }
+                            </td>
+
+                            <td>@repair.ServiceCenter?.CenterName</td>
+
+                            <td>
+                                <div class="repair-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@repair.RepairID"
+                                       class="wos-action-btn"
+                                       style="background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3);">
+                                        Details
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@repair.RepairID"
+                                       class="wos-action-btn wos-action-edit">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@repair.RepairID"
+                                       class="wos-action-btn wos-action-delete">
+                                        Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

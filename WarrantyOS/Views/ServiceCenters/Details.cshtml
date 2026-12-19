@@ -1,0 +1,89 @@
+﻿@model DataAccess.Models.ServiceCenter
+@using DataAccess.Models
+
+@{
+    ViewData["Title"] = "Service Center Details";
+    var assignedClaims = ViewBag.AssignedClaims as List<WarrantyClaim> ?? new List<WarrantyClaim>();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>@Model.CenterName</h2>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.ServiceCenterID" class="btn btn-warning btn-sm">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary btn-sm">Back to List</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Center Information</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Status:</strong> <span class="badge bg-info">@Model.CenterStatus</span></p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Country:</strong> @Model.Country</p>
+                    <p><strong>City:</strong> @Model.City</p>
+                    <p><strong>Street:</strong> @Model.Street</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Assigned Claims (@assignedClaims.Count)</h5>
+        </div>
+        <div class="card-body">
+            @if (!assignedClaims.Any())
+            {
+                <p class="text-muted mb-0">No claims assigned to this service center yet.</p>
+            }
+            else
+            {
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Claim #</th>
+                            <th>Problem</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Submission Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var claim in assignedClaims)
+                        {
+                            <tr>
+                                <td>#@claim.Id</td>
+                                <td>@claim.ProblemDescription</td>
+                                <td>@claim.Priority</td>
+                                <td><span class="badge bg-primary">@claim.ClaimStatus</span></td>
+                                <td>@claim.SubmissionDate.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <a asp-controller="Repairs"
+                                       asp-action="Create"
+                                       asp-route-claimId="@claim.Id"
+                                       asp-route-serviceCenterId="@Model.ServiceCenterID"
+                                       class="btn btn-success btn-sm">
+                                        Inspect &amp; Repair
+                                    </a>
+                                    <a asp-controller="Claims"
+                                       asp-action="Details"
+                                       asp-route-id="@claim.Id"
+                                       class="btn btn-outline-secondary btn-sm">
+                                        View Claim
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

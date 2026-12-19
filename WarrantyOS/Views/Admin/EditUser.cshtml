@@ -1,0 +1,3 @@
+@model AdminUserViewModel
+@{ ViewData["Title"] = "Edit user"; }
+<section class="content-page narrow-page"><a class="back-link" asp-action="Index">← All users</a><div class="page-heading"><div><div class="eyebrow"><span></span> USER DIRECTORY</div><h1>Edit account<span class="accent">.</span></h1><p class="muted">Update account details, status and roles.</p></div></div><div class="panel form-panel"><form asp-action="EditUser" method="post" class="form-stack"><input asp-for="Id" type="hidden" /><partial name="_UserForm" model="Model" /><div class="form-actions"><a class="button secondary" asp-action="Index">Cancel</a><button class="button primary">Save changes <span>→</span></button></div></form></div></section>

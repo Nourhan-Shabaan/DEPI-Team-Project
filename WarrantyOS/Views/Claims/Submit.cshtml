@@ -1,0 +1,47 @@
+﻿@model SubmitClaimViewModel
+@{
+    ViewData["Title"] = "Submit Claim";
+}
+
+<div class="wos-form-wrap">
+    <div class="wos-form-card">
+        <div class="icon-circle"><i class="bi bi-wrench-adjustable"></i></div>
+        <h2>Submit Claim</h2>
+        <p class="sub">Tell us what's wrong with your product</p>
+
+        <form asp-action="Submit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ProductID" class="wos-label"></label>
+                <select asp-for="ProductID" asp-items="Model.Products" class="wos-input">
+                    <option value="0">-- Select product --</option>
+                </select>
+                <span asp-validation-for="ProductID" class="text-danger"></span>
+            </div>
+
+            <div id="warrantyBox" class="warranty-check"></div>
+
+            <div class="mb-3">
+                <label asp-for="Priority" class="wos-label"></label>
+                <select asp-for="Priority" asp-items="Html.GetEnumSelectList<DataAccess.Enums.Priority>()" class="wos-input"></select>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ProblemDescription" class="wos-label"></label>
+                <textarea asp-for="ProblemDescription" class="wos-input" placeholder="Describe the problem..."></textarea>
+                <span asp-validation-for="ProblemDescription" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-wos flex-fill"><i class="bi bi-send me-1"></i> Submit</button>
+                <a asp-action="Index" class="btn btn-wos-outline flex-fill text-center">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/claim-submit.js" asp-append-version="true"></script>
+}

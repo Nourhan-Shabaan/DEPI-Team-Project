@@ -1,0 +1,50 @@
+@model AdminDashboardViewModel
+@{ ViewData["Title"] = "Admin Panel"; }
+<section class="content-page admin-dashboard">
+  <div class="dashboard-heading"><div><div class="eyebrow"><span></span> ADMINISTRATION <b>·</b> USER &amp; ACCESS</div><h1>Admin Panel<span class="accent">.</span></h1><p class="muted">Manage accounts, access roles and platform identity activity.</p></div><div class="dashboard-actions"><a class="button secondary" asp-action="Roles"><i class="bi bi-person-lock"></i> Manage roles</a><a class="button primary" asp-action="CreateUser"><i class="bi bi-person-plus"></i> Add user</a></div></div>
+  <div class="metric-grid">
+    <article class="metric-card"><div class="metric-label"><span>Total users</span><i class="bi bi-people"></i></div><div class="metric-value">@Model.TotalUsers</div><div class="metric-foot"><span class="metric-good"><i class="bi bi-arrow-up-right"></i> @Model.ActiveUsers active</span><span>accounts</span></div></article>
+    <article class="metric-card"><div class="metric-label"><span>Active accounts</span><i class="bi bi-person-check"></i></div><div class="metric-value">@Model.ActiveUsers</div><div class="metric-foot"><span class="metric-good"><i class="bi bi-check-circle"></i> Access enabled</span><span>@Model.DisabledUsers disabled</span></div></article>
+    <article class="metric-card"><div class="metric-label"><span>Access roles</span><i class="bi bi-shield-lock"></i></div><div class="metric-value">@Model.TotalRoles</div><div class="metric-foot"><span>@Model.AdminUsers administrators</span><a asp-action="Roles">Configure <i class="bi bi-arrow-up-right"></i></a></div></article>
+  </div>
+  <div class="dashboard-grid">
+    <article class="panel activity-panel">
+      <div class="panel-heading"><div><div class="panel-kicker">IDENTITY ACTIVITY</div><h2>New accounts</h2><p class="muted">Account registrations over the last 14 days</p></div><span class="live-badge"><i></i> LIVE DATA</span></div>
+      <div class="chart-summary"><strong>@Model.RegistrationActivity.Sum(day => day.Count)</strong><span>new accounts in this period</span></div>
+      <div class="bar-chart" role="img" aria-label="New account registrations per day for the last two weeks">
+        @foreach (var day in Model.RegistrationActivity) { <div class="bar-column" title="@day.Count new accounts"><div class="bar-track"><span class="bar-fill" style="height:@(day.Height)%"></span></div><small>@day.Label</small></div> }
+      </div>
+      <div class="chart-foot"><span><i class="legend-dot"></i> Registrations</span><span>UTC · Daily</span></div>
+    </article>
+    <article class="panel posture-panel">
+      <div class="panel-heading"><div><div class="panel-kicker">ACCESS POSTURE</div><h2>Account status</h2><p class="muted">Current access across all users</p></div><i class="bi bi-three-dots"></i></div>
+      @{ var activePercent = Model.TotalUsers == 0 ? 0 : (int)Math.Round(Model.ActiveUsers * 100.0 / Model.TotalUsers); }
+      <div class="posture-ring" style="--percent:@activePercent"><div><strong>@activePercent<span>%</span></strong><small>ACTIVE</small></div></div>
+      <div class="posture-legend"><div><span><i class="legend-dot"></i>Active accounts</span><strong>@Model.ActiveUsers</strong></div><div><span><i class="legend-dot muted-dot"></i>Disabled accounts</span><strong>@Model.DisabledUsers</strong></div><div><span><i class="legend-dot red-dot"></i>Admin accounts</span><strong>@Model.AdminUsers</strong></div></div>
+    </article>
+  </div>
+  <div class="dashboard-grid lower-grid">
+    <article class="panel recent-panel">
+      <div class="panel-heading"><div><div class="panel-kicker">DIRECTORY</div><h2>Recently registered</h2><p class="muted">Latest accounts added to WarrantyOS</p></div><a class="text-link" asp-action="Users">View all <i class="bi bi-arrow-right"></i></a></div>
+      <div class="recent-list">
+        @if (Model.RecentUsers.Count == 0) { <div class="dashboard-empty"><i class="bi bi-person-plus"></i><span>No accounts registered yet.</span></div> }
+        @foreach (var user in Model.RecentUsers)
+        {
+          <div class="recent-user"><span class="avatar small">@user.FullName.FirstOrDefault()</span><span class="recent-copy"><strong>@user.FullName</strong><small>@user.Email</small></span><span class="chips">@foreach (var role in user.Roles.Take(2)) { <span class="role-chip">@role</span> }</span><span class="status @(user.IsActive ? "active" : "inactive")"><i></i>@(user.IsActive ? "Active" : "Disabled")</span></div>
+        }
+      </div>
+      <a class="directory-link" asp-action="Users">Open user directory <i class="bi bi-arrow-up-right"></i></a>
+    </article>
+    <article class="panel roles-panel">
+      <div class="panel-heading"><div><div class="panel-kicker">PERMISSIONS</div><h2>Role directory</h2><p class="muted">Access groups configured for the platform</p></div><a class="round-link" asp-action="Roles" aria-label="Manage roles"><i class="bi bi-arrow-up-right"></i></a></div>
+      <div class="role-list">
+        @foreach (var role in Model.Roles)
+        {
+          <div class="role-row"><span class="role-icon"><i class="bi @(role.Name == "Admin" ? "bi-shield-lock" : role.Name == "Customer" ? "bi-person" : "bi-key")"></i></span><span class="role-copy"><strong>@role.Name</strong><small>@(role.Description ?? "Custom access role")</small></span><span class="role-count">@role.UserCount <small>users</small></span></div>
+        }
+      </div>
+      <a class="directory-link" asp-action="Roles">Manage roles &amp; permissions <i class="bi bi-arrow-up-right"></i></a>
+    </article>
+  </div>
+  <div class="integrity-strip"><span class="integrity-icon"><i class="bi bi-shield-check"></i></span><span><strong>Identity controls are active</strong><small>Passwords are hashed · admin pages require the Admin role · inactive accounts cannot sign in</small></span><span class="integrity-state"><i></i> PROTECTED</span></div>
+</section>

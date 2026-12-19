@@ -1,0 +1,162 @@
+﻿@model IEnumerable<ProductViewModel>
+@{
+    ViewData["Title"] = "My Products";
+    var items = Model.ToList();
+    var activeCount = items.Count(p => p.CoverageState is "Active" or "Upcoming");
+    var expiringCount = items.Count(p => p.CoverageState == "Expiring");
+}
+
+<section class="content-page fg-page">
+    <div class="fg-head">
+        <div>
+            <div class="eyebrow"><span></span> ASSET REGISTRY ENGINE · MY PRODUCTS</div>
+            <h1>Products Management</h1>
+            <p class="muted">Manage verified hardware assets, digital twins, and serial passports.</p>
+        </div>
+        @if (items.Any())
+        {
+            <div class="fg-seg" role="tablist" aria-label="Filter products">
+                <button type="button" class="on" data-filter="all">ALL UNITS (@items.Count)</button>
+                <button type="button" data-filter="active">ACTIVE (@activeCount)</button>
+                <button type="button" data-filter="expiring">EXPIRING (@expiringCount)</button>
+            </div>
+        }
+    </div>
+
+    @if (!items.Any())
+    {
+        <div class="fg-card fg-empty">
+            <i class="bi bi-box-seam"></i>
+            <h3>No products yet</h3>
+            <p>Start by registering your first product and attach a photo of it.</p>
+            <a asp-action="Create" class="button primary">Register New Product</a>
+        </div>
+    }
+    else
+    {
+        <div class="fg-grid" id="productGrid">
+            @foreach (var p in items)
+            {
+                var state = p.CoverageState;
+                var stateLabel = state switch { "Active" => "ACTIVE", "Expiring" => "EXPIRING", "Expired" => "EXPIRED", "Upcoming" => "UPCOMING", _ => "NO WARRANTY" };
+                var filterKey = state is "Active" or "Upcoming" ? "active" : state == "Expiring" ? "expiring" : "other";
+                <article class="fg-card fg-product" data-state="@filterKey">
+                    <div class="fg-media">
+                        @if (!string.IsNullOrEmpty(p.ImageUrl))
+                        {
+                            <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="fg-ph"><i class="bi bi-image"></i><span>No photo yet</span></div>
+                        }
+                        <span class="fg-chip @state.ToLowerInvariant()"><i></i>@stateLabel</span>
+                        <span class="fg-apid">AP-ID: @p.Id.ToString("0000")</span>
+                        <form asp-action="UploadImage" method="post" enctype="multipart/form-data" class="fg-photo-form">
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <label class="fg-photo-btn" title="@(string.IsNullOrEmpty(p.ImageUrl) ? "Add product photo" : "Change product photo")">
+                                <i class="bi bi-camera"></i><span>@(string.IsNullOrEmpty(p.ImageUrl) ? "Add photo" : "Change")</span>
+                                <input type="file" name="image" accept="image/jpeg,image/png,image/webp" data-autosubmit />
+                            </label>
+                        </form>
+                    </div>
+                    <div class="fg-body">
+                        <div class="fg-title-row">
+                            <div class="min-w-0">
+                                <h3>@p.Name</h3>
+                                <p>@p.BrandName @p.ModelName</p>
+                            </div>
+                            <div class="dropdown fg-menu">
+                                <button class="fg-dots" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Product actions"><i class="bi bi-three-dots-vertical"></i></button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-action="Details" asp-route-id="@p.Id"><i class="bi bi-eye"></i> Details &amp; documents</a></li>
+                                    <li><a class="dropdown-item" asp-action="Passport" asp-route-id="@p.Id"><i class="bi bi-patch-check"></i> Digital passport</a></li>
+                                    <li><a class="dropdown-item" asp-action="QrCode" asp-route-id="@p.Id"><i class="bi bi-qr-code"></i> QR code</a></li>
+                                    <li><a class="dropdown-item" asp-action="Edit" asp-route-id="@p.Id"><i class="bi bi-pencil"></i> Edit</a></li>
+                                    @if (!string.IsNullOrEmpty(p.ImageUrl))
+                                    {
+                                        <li>
+                                            <form asp-action="RemoveImage" method="post">
+                                                <input type="hidden" name="id" value="@p.Id" />
+                                                <button type="submit" class="dropdown-item"><i class="bi bi-image-alt"></i> Remove photo</button>
+                                            </form>
+                                        </li>
+                                    }
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><button type="button" class="dropdown-item danger btn-delete" data-id="@p.Id" data-name="@p.Name"><i class="bi bi-trash"></i> Delete</button></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="fg-ident">
+                            <div><small>HARDWARE IDENTIFIER</small><code>SN: @p.SerialNumber</code></div>
+                            <a asp-action="QrCode" asp-route-id="@p.Id" title="Open QR code"><i class="bi bi-qr-code"></i></a>
+                        </div>
+
+                        <div class="fg-cover">
+                            <div>
+                                <small>COVERAGE HORIZON</small>
+                                @if (p.CoverageEnd is { } end)
+                                {
+                                    <strong>@(state == "Expired" ? "Expired" : "Expires"): @end.ToString("MMM dd, yyyy")</strong>
+                                }
+                                else
+                                {
+                                    <strong class="muted">No warranty on file</strong>
+                                }
+                            </div>
+                            @if (state is "Expiring" or "Expired")
+                            {
+                                <a asp-controller="Warranties" asp-action="Create" class="fg-renew">RENEW <i class="bi bi-arrow-right"></i></a>
+                            }
+                            else if (state == "None")
+                            {
+                                <a asp-controller="Warranties" asp-action="Create" class="fg-renew muted-link">ADD <i class="bi bi-plus"></i></a>
+                            }
+                            else
+                            {
+                                <a asp-action="Details" asp-route-id="@p.Id" class="fg-round" title="Details"><i class="bi bi-check2-circle"></i></a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+        <p class="fg-nomatch" id="noMatch" hidden>No products match this filter.</p>
+    }
+
+    <div class="fg-card fg-banner">
+        <span class="fg-banner-icon"><i class="bi bi-plus-circle"></i></span>
+        <div>
+            <strong>Onboard New Hardware</strong>
+            <p>Generate a digital passport with a public QR code and attach your product photo, invoice and warranty certificate.</p>
+        </div>
+        <a asp-action="Create" class="button primary"><i class="bi bi-plus-lg"></i> Register New Product</a>
+    </div>
+</section>
+
+<!-- Delete confirmation modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content wos-modal">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Delete product</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete <strong id="deleteName"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-wos-outline" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" asp-action="Delete" class="d-inline">
+                    <input type="hidden" name="id" id="deleteId" />
+                    <button type="submit" class="btn btn-wos">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/table-page.js" asp-append-version="true"></script>
+}

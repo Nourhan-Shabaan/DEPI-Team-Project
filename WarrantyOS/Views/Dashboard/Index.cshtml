@@ -1,0 +1,105 @@
+﻿@model UserAdministration.DataAccess.Models.ApplicationUser
+@{
+    var isTech = User.IsInRole("Technician");
+    ViewData["Title"] = isTech ? "Technician Workspace" : "My Dashboard";
+    var roleTitle = isTech ? "Service Technician" : "Customer";
+}
+
+<section class="content-page admin-dashboard">
+  <div class="dashboard-heading">
+    <div>
+      <div class="eyebrow"><span></span> @(isTech ? "SERVICE OPERATIONS · TECHNICIAN" : "CUSTOMER PORTAL · WARRANTYOS")</div>
+      <h1>Welcome, @Model.FullName<span class="accent">.</span></h1>
+      <p class="muted">
+        @(isTech
+          ? "Manage maintenance requests, document repair logs, and coordinate spare parts."
+          : "Track your digital product passports, warranties, and maintenance history.")
+      </p>
+    </div>
+    <div class="dashboard-actions">
+      <a class="button primary" asp-controller="Profile" asp-action="Index">
+        <i class="bi bi-person-circle"></i> My Profile
+      </a>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    @if (isTech)
+    {
+      <article class="metric-card">
+        <div class="metric-label"><span>Maintenance Requests</span><i class="bi bi-tools"></i></div>
+        <div class="metric-value">0</div>
+        <div class="metric-foot"><span>Assigned tickets</span><span>Team module</span></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label"><span>Completed Repairs</span><i class="bi bi-patch-check"></i></div>
+        <div class="metric-value">0</div>
+        <div class="metric-foot"><span class="metric-good"><i class="bi bi-shield-check"></i> Verified logs</span><span>Passport ready</span></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label"><span>Service Centers</span><i class="bi bi-geo-alt"></i></div>
+        <div class="metric-value">—</div>
+        <div class="metric-foot"><span>Spare parts &amp; hubs</span><span>Team module</span></div>
+      </article>
+    }
+    else
+    {
+      <article class="metric-card">
+        <div class="metric-label"><span>My Products</span><i class="bi bi-box-seam"></i></div>
+        <div class="metric-value">0</div>
+        <div class="metric-foot"><span>Digital passports</span><span>Team module</span></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label"><span>Active Warranties</span><i class="bi bi-shield-check"></i></div>
+        <div class="metric-value">0</div>
+        <div class="metric-foot"><span class="metric-good"><i class="bi bi-check-circle"></i> Coverage active</span><span>Auto-tracked</span></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label"><span>Maintenance Requests</span><i class="bi bi-tools"></i></div>
+        <div class="metric-value">0</div>
+        <div class="metric-foot"><span>Open &amp; past repairs</span><span>Team module</span></div>
+      </article>
+    }
+  </div>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <div class="panel-kicker">ACCOUNT OVERVIEW</div>
+        <h2>Your Identity Card</h2>
+        <p class="muted">Active WarrantyOS session details</p>
+      </div>
+      <span class="live-badge"><i></i> @roleTitle.ToUpperInvariant()</span>
+    </div>
+    <div class="recent-list">
+      <div class="recent-user">
+        <span class="avatar small">
+          @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+          {
+            <img src="@Model.ProfileImagePath" alt="@Model.FullName" style="width:38px;height:38px;object-fit:cover;border-radius:50%;" />
+          }
+          else
+          {
+            @Model.FullName.FirstOrDefault()
+          }
+        </span>
+        <span class="recent-copy">
+          <strong>@Model.FullName</strong>
+          <small>@Model.Email</small>
+        </span>
+        <span class="chips"><span class="role-chip">@roleTitle</span></span>
+        <span class="status @(Model.IsActive ? "active" : "inactive")"><i></i>@(Model.IsActive ? "Active" : "Disabled")</span>
+      </div>
+    </div>
+    <a class="directory-link" asp-controller="Profile" asp-action="Index">Edit profile &amp; photo <i class="bi bi-arrow-up-right"></i></a>
+  </article>
+
+  <div class="integrity-strip">
+    <span class="integrity-icon"><i class="bi bi-shield-check"></i></span>
+    <span>
+      <strong>Role-based workspace active</strong>
+      <small>Signed in as @roleTitle · Your permissions are scoped to your WarrantyOS role</small>
+    </span>
+    <span class="integrity-state"><i></i> PROTECTED</span>
+  </div>
+</section>
