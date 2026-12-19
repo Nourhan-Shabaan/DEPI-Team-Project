@@ -21,6 +21,7 @@ A unified web platform that gives every product a **digital passport**: warranti
 ## 📑 Table of Contents
 
 - [About the Project](#-about-the-project)
+- [Project Resources](#-project-resources)
 - [Demo & Screenshots](#-demo--screenshots)
 - [Key Features](#-key-features)
 - [Architecture & Project Structure](#-architecture--project-structure)
@@ -39,9 +40,18 @@ Paper invoices and warranty cards get lost, nobody knows whether a warranty is s
 
 ---
 
-## 🎬 Demo & Screenshots
+## 🔗 Project Resources
 
-> 📹 **Demo video:** [Watch on YouTube / Google Drive](#) <!-- replace with your link -->
+| Resource | Link |
+|---|---|
+| 🎬 **Demo Video** | [Watch the demo](VIDEO_LINK_HERE) |
+| 📘 **Graduation Booklet (PDF)** | [Open the booklet](https://drive.google.com/file/d/1F5n-qK2exfUHNgLOwXSEmwpzntaI-qyY/view) |
+| 🖼️ **Infographic** | [View the infographic](https://drive.google.com/file/d/1KmYSZBCNZr4RwKNWRkkjNNWjzexXDq6h/view) |
+| 📊 **Presentation** | [Open the slides](https://docs.google.com/presentation/d/1Dxv_mkic-_gbMIe4uGyMnAe9CeidOMJ1/edit) |
+
+---
+
+## 🎬 Demo & Screenshots
 
 | | | |
 |:---:|:---:|:---:|
