@@ -1,6 +1,8 @@
+<a id="top"></a>
+
 <div align="center">
 
-# 🛡️ WarrantyOS
+# WarrantyOS
 
 ### Your Product. Your Proof.
 
@@ -12,46 +14,49 @@ A digital product passport and warranty management platform built with ASP.NET C
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
 
+<br>
+
+[**About**](#about) &nbsp;•&nbsp;
+[**Project Resources**](#project-resources) &nbsp;•&nbsp;
+[**Demo & Screenshots**](#demo--screenshots) &nbsp;•&nbsp;
+[**Key Features**](#key-features) &nbsp;•&nbsp;
+[**Architecture**](#architecture)
+
+[**Tech Stack**](#tech-stack) &nbsp;•&nbsp;
+[**Getting Started**](#getting-started) &nbsp;•&nbsp;
+[**Roadmap**](#roadmap) &nbsp;•&nbsp;
+[**Team**](#team)
+
 </div>
 
 ---
 
-## 📑 Table of Contents
-
-- [About](#-about)
-- [Project Resources](#-project-resources)
-- [Demo & Screenshots](#-demo--screenshots)
-- [Key Features](#-key-features)
-- [Architecture](#-architecture)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
-- [Roadmap](#-roadmap)
-- [Team](#-team)
-
----
-
-## 📖 About
+## About
 
 **WarrantyOS** lets people keep every product they own, its warranties, and its documents in one place. Each product gets a **Digital Product Passport** with a unique QR code, so ownership and warranty status can be verified in seconds.
 
-This project was built as a graduation project for **DEPI (Digital Egypt Pioneers Initiative)** at **ITC**.
+> This project was built as a graduation project for **DEPI (Digital Egypt Pioneers Initiative)** at **ITC**.
 
 ---
 
-## 🔗 Project Resources
+## Project Resources
+
+<div align="center">
 
 | Resource | Link |
-|---|---|
-| 📘 Project Booklet | [Open](https://drive.google.com/file/d/1F5n-qK2exfUHNgLOwXSEmwpzntaI-qyY/view) |
-| 🖼️ Infographic | [Open](https://drive.google.com/file/d/1KmYSZBCNZr4RwKNWRkkjNNWjzexXDq6h/view) |
-| 📊 Presentation | [Open](https://docs.google.com/presentation/d/1Dxv_mkic-_gbMIe4uGyMnAe9CeidOMJ1/edit) |
-| 🎬 Demo Video | [Watch](VIDEO_LINK_HERE) |
+|:---|:---:|
+| Project Booklet | [Open](https://drive.google.com/file/d/1F5n-qK2exfUHNgLOwXSEmwpzntaI-qyY/view) |
+| Infographic | [Open](https://drive.google.com/file/d/1KmYSZBCNZr4RwKNWRkkjNNWjzexXDq6h/view) |
+| Presentation | [Open](https://docs.google.com/presentation/d/1Dxv_mkic-_gbMIe4uGyMnAe9CeidOMJ1/edit) |
+| Demo Video | [Watch](VIDEO_LINK_HERE) |
+
+</div>
 
 ---
 
-## 📸 Demo & Screenshots
+## Demo & Screenshots
 
-### 🔐 Login
+### Login
 
 Secure sign-in built on ASP.NET Core Identity. After 5 failed attempts the account is locked for 15 minutes. New users can create an account from the same page.
 
@@ -61,7 +66,7 @@ Secure sign-in built on ASP.NET Core Identity. After 5 failed attempts the accou
 
 ---
 
-### 🧭 Admin Panel
+### Admin Panel
 
 The admin's home page. It gives a quick overview of the platform and links to user management, roles, and the other admin tools.
 
@@ -71,7 +76,7 @@ The admin's home page. It gives a quick overview of the platform and links to us
 
 ---
 
-### 👥 User Management
+### User Management
 
 Admins can browse all users, search them, activate or deactivate accounts, and change their roles. Deactivating a user or changing a role invalidates their current session right away.
 
@@ -81,7 +86,7 @@ Admins can browse all users, search them, activate or deactivate accounts, and c
 
 ---
 
-### 🛂 Roles & Permissions
+### Roles & Permissions
 
 Three roles control access across the platform: **Admin**, **Customer**, and **Technician**. They are seeded automatically when the app starts.
 
@@ -91,7 +96,7 @@ Three roles control access across the platform: **Admin**, **Customer**, and **T
 
 ---
 
-### 📦 Products
+### Products
 
 Each customer manages their own products here. Every product gets a Digital Product Passport with a unique public token.
 
@@ -101,7 +106,7 @@ Each customer manages their own products here. Every product gets a Digital Prod
 
 ---
 
-### 🏷️ Brands & Models
+### Brands & Models
 
 The catalog of brands and product models that products are linked to. It keeps product data consistent across the platform.
 
@@ -111,7 +116,7 @@ The catalog of brands and product models that products are linked to. It keeps p
 
 ---
 
-### 🛡️ Warranties
+### Warranties
 
 Warranties are attached to products, and their status (**Not Started / Active / Expired**) is calculated automatically from the dates. Overlapping warranties of the same type on one product are prevented.
 
@@ -121,7 +126,7 @@ Warranties are attached to products, and their status (**Not Started / Active / 
 
 ---
 
-### 📄 Document Vault
+### Document Vault
 
 Upload invoices, manuals, and warranty cards (PDF, JPG, PNG, up to 5 MB). Files are validated by content type, stored outside the public web root under random names, and downloaded only by their owner.
 
@@ -131,7 +136,7 @@ Upload invoices, manuals, and warranty cards (PDF, JPG, PNG, up to 5 MB). Files 
 
 ---
 
-### 🔳 QR Code & Public Passport
+### QR Code & Public Passport
 
 Every product has a QR code that links to its public passport page. The page is open to anyone who scans it, and the serial number is masked to protect the owner.
 
@@ -141,7 +146,7 @@ Every product has a QR code that links to its public passport page. The page is 
 
 ---
 
-### 🔧 Repairs
+### Repairs
 
 Repair requests for a product are tracked here from submission to completion.
 <!-- adjust: describe exactly what your Repairs page does -->
@@ -152,7 +157,7 @@ Repair requests for a product are tracked here from submission to completion.
 
 ---
 
-### 📝 Claims
+### Claims
 
 Warranty claims are submitted and followed up here, linked to the product and its warranty.
 <!-- adjust: describe exactly what your Claims page does -->
@@ -161,21 +166,25 @@ Warranty claims are submitted and followed up here, linked to the product and it
   <img src="docs/screenshots/claims.png" alt="Claims" width="100%">
 </p>
 
----
-
-## ✨ Key Features
-
-- 🔐 **Authentication & Roles**: ASP.NET Core Identity with Admin, Customer, and Technician roles, plus account lockout.
-- 👥 **User Management**: activate, deactivate, and change roles for any user.
-- 📦 **Digital Product Passport**: a unique public token and QR code for every product.
-- 🛡️ **Warranty Management**: automatic status calculation and overlap prevention.
-- 📄 **Document Vault**: secure, owner-only file storage with content validation.
-- 🔧 **Repairs & Claims**: submit and follow up repair requests and warranty claims.
-- 🗂️ **Soft Delete & Audit Trail**: every record keeps CreatedBy/On, ModifiedBy/On, and IsDeleted.
+<p align="right"><a href="#top">Back to top</a></p>
 
 ---
 
-## 🏗️ Architecture
+## Key Features
+
+| Feature | Description |
+|:---|:---|
+| **Authentication & Roles** | ASP.NET Core Identity with Admin, Customer, and Technician roles, plus account lockout. |
+| **User Management** | activate, deactivate, and change roles for any user. |
+| **Digital Product Passport** | a unique public token and QR code for every product. |
+| **Warranty Management** | automatic status calculation and overlap prevention. |
+| **Document Vault** | secure, owner-only file storage with content validation. |
+| **Repairs & Claims** | submit and follow up repair requests and warranty claims. |
+| **Soft Delete & Audit Trail** | every record keeps CreatedBy/On, ModifiedBy/On, and IsDeleted. |
+
+---
+
+## Architecture
 
 The solution follows a clean **3-layer architecture**:
 
@@ -190,20 +199,20 @@ DEPI-Team-Project/
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
-|---|---|
-| Backend | ASP.NET Core MVC (.NET 10), C# |
-| Database | SQL Server, Entity Framework Core |
-| Auth | ASP.NET Core Identity |
-| Frontend | Razor, Bootstrap 5, JavaScript |
-| QR Codes | QRCoder |
-| Design | Figma |
+|:---|:---|
+| **Backend** | ASP.NET Core MVC (.NET 10), C# |
+| **Database** | SQL Server, Entity Framework Core |
+| **Auth** | ASP.NET Core Identity |
+| **Frontend** | Razor, Bootstrap 5, JavaScript |
+| **QR Codes** | QRCoder |
+| **Design** | Figma |
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -212,8 +221,9 @@ DEPI-Team-Project/
 
 ### Installation
 
+**1. Clone the repository**
+
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Nourhan-Shabaan/DEPI-Team-Project.git
 cd DEPI-Team-Project
 ```
@@ -246,27 +256,31 @@ Then open `https://localhost:7066`.
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [x] Authentication, roles, and admin panel
 - [x] Products, Digital Passport, and QR codes
 - [x] Brands, Models, and Warranties
 - [x] Document vault
 - [x] Repairs and Claims
-- [ ] Service centers and spare parts
-- [ ] Ownership transfer
+- [x] Service centers and spare parts
+- [x] Ownership transfer
 - [ ] Notifications
 
 ---
 
-## 👨‍💻 Team
+## Team
+
+<div align="center">
 
 | Member | Role |
-|---|---|
+|:---:|:---:|
 | **Nourhan Shabaan** | UI/UX Design · User Management |
 | **Mariam Shenode** | UI/UX Design · Product Management |
 | **Ahmed Atef** | Claims & Warranties Management |
 | **Nasser Elnakib** | Repairs & Service Center Management |
+
+</div>
 
 <!-- Supervisor: add name here -->
 
@@ -276,6 +290,8 @@ Then open `https://localhost:7066`.
 
 **WarrantyOS** · Your Product. Your Proof.
 
-Built with ❤️ at ITC · Digital Egypt Pioneers Initiative
+Built with love at ITC · Digital Egypt Pioneers Initiative
+
+<a href="#top">Back to top</a>
 
 </div>
